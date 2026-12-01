@@ -184,7 +184,7 @@
         "baseline-v2.3"
       ],
       "acceptance_criteria": "Principal authentication, project membership, and server-side RBAC/ABAC on every data endpoint. Negative tests reject a forged agent, a forged project, broad vault snapshot access, reviewer calls outside audit scope, and revoked grants.",
-      "artifact": "d2c0950aebee692d641305447827172bd8864dc6",
+      "artifact": "f8ad690621cbd2dbd2147dc98d91aa1e0c0b6969",
       "evidence": "codex/evidence/h01.md",
       "blocker": "Not human-verified. H02, H03, and H05 remain open, so live calls and public hosting stay disabled.",
       "next_action": "CM01 local hybrid retrieval behind these checks"
