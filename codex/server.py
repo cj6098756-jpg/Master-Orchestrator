@@ -39,6 +39,7 @@ class Handler(BaseHTTPRequestHandler):
   except TypeError:who=None
   if not who:self.reply(401,{'error':'Unauthorized'});return None
   if not authz.permits(who,action):self.reply(403,{'error':'Forbidden'});return None
+  if action in authz.ADMIN_ACTIONS and not authz.admin(who):self.reply(403,{'error':'Forbidden'});return None
   return who
  def scope(self,who,body):
   if isinstance(body,dict) and 'project' in body and body['project'] not in who['projects']:self.reply(403,{'error':'Forbidden'});return False

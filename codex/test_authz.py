@@ -52,6 +52,7 @@ with tempfile.TemporaryDirectory() as tmp:
   assert call(port,'vault',key=reviewer)[0]==403
   assert call(port,'genesis/review',{'id':'missing','decision':'approve'},reviewer)[0]==403
   assert call(port,'workspace',{'revision':0,'state':{'tasks':{},'agents':{},'events':[],'lab':[],'skills':[]}},reviewer,'PUT')[0]==403
+  assert call(port,'workspace',key=reviewer)[0]==403
   assert call(port,'sentinel/audit',{'id':'missing','decision':'pass','evidence':'not an audit'})[0]==403
   created=call(port,'vault/create',{'project':'RENKO-ATLAS','level':'L2','namespace':'B02.2.1','title':'Evidence','content':'renko-visible','source':'fixture'})
   assert created[0]==200,created
@@ -78,6 +79,12 @@ with tempfile.TemporaryDirectory() as tmp:
   assert renko_flow[0]==200,renko_flow
   jw_run=call(port,'genesis/run',{'project':'JW','agent':'B02-A01','objective':'jw-run-objective','mode':'fixture'})
   assert jw_run[0]==200 and jw_run[1]['status']=='review',jw_run
+  current=call(port,'workspace')
+  assert current[0]==200,current
+  saved=call(port,'workspace',{'revision':current[1]['revision'],'state':{'tasks':{'jw':{'note':'jw-workspace-secret'}},'agents':{},'events':[],'lab':[],'skills':[]}},method='PUT')
+  assert saved[0]==200 and 'jw-workspace-secret' in json.dumps(call(port,'workspace')[1]),saved
+  backup=call(port,'resilience/backup',{})
+  assert backup[0]==200,backup
  finally:stop(proc)
  port=free_port();proc=start(tmp,port,'RENKO-ATLAS')
  try:
@@ -110,5 +117,17 @@ with tempfile.TemporaryDirectory() as tmp:
   with sqlite3.connect(tmp/'vault.sqlite3') as c:assert c.execute('SELECT status FROM records WHERE id=?',(jw[1]['id'],)).fetchone()[0]=='draft'
   with sqlite3.connect(tmp/'synapse.sqlite3') as c:assert c.execute('SELECT status FROM steps WHERE workflow=?',(jw_flow[1]['id'],)).fetchone()[0]=='queued'
   with sqlite3.connect(tmp/'genesis.sqlite3') as c:assert c.execute('SELECT status FROM runs WHERE id=?',(jw_run[1]['id'],)).fetchone()[0]=='review'
+  denied=call(port,'workspace')
+  assert denied[0]==403 and 'jw-workspace-secret' not in json.dumps(denied[1])
+  replacement=call(port,'workspace',{'revision':saved[1]['revision'],'state':{'tasks':{},'agents':{},'events':['replaced-by-limited'],'lab':[],'skills':[]}},method='PUT')
+  assert replacement[0]==403
+  with sqlite3.connect(tmp/'workspace.sqlite3') as c:
+   stored=c.execute('SELECT data FROM workspace WHERE id=1').fetchone()[0]
+  assert 'jw-workspace-secret' in stored and 'replaced-by-limited' not in stored
+  copies=set(p.name for p in (tmp/'backups').iterdir())
+  assert call(port,'resilience/backup',{})[0]==403
+  assert call(port,'resilience/verify',{'id':backup[1]['backup_id']})[0]==403
+  assert set(p.name for p in (tmp/'backups').iterdir())==copies
+  assert call(port,'resilience')[0]==200
  finally:stop(proc)
-print('PASS: principal denial, stored project scope, workflow snapshot filter, revoked grant')
+print('PASS: principal denial, stored project scope, admin workspace and backup boundary, revoked grant')

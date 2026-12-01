@@ -13,6 +13,7 @@ OPERATOR_ACTIONS=frozenset({
  'vault.snapshot','vault.create','vault.review','vault.grant','vault.retrieve',
  'genesis.snapshot','genesis.run','genesis.review',
  'workspace.read','workspace.write'})
+ADMIN_ACTIONS=frozenset({'workspace.read','workspace.write','resilience.backup','resilience.verify'})
 
 def membership():
  raw=os.environ.get('CODEX_OPERATOR_PROJECTS',','.join(PROJECTS))
@@ -40,3 +41,5 @@ def permits(principal, action):
  if principal.get('role')=='operator':return action in OPERATOR_ACTIONS
  if principal.get('role')=='reviewer':return action in REVIEWER_ACTIONS
  return False
+def admin(principal):
+ return bool(principal) and principal.get('role')=='operator' and set(principal.get('projects') or ())==set(PROJECTS)
