@@ -42,8 +42,12 @@ def record(v):
  if any(type(n) is not int or not 0<=n<=10**12 for n in nums):raise ValueError('Integer cents required')
  with conn() as c:c.execute('INSERT INTO economics VALUES(?,?,?,?,?,?)',(i,p,text(v['label']),*nums,genesis.now()));event(c,'economics.recorded',p,i)
  return {'id':i}
-def snapshot():
+def snapshot(projects=None):
  with conn() as c:
   out={k:[dict(r) for r in c.execute('SELECT * FROM '+k+' ORDER BY rowid DESC LIMIT 200')] for k in ('connectors','artifacts','economics','ledger')}
   out['totals']=[dict(r) for r in c.execute('SELECT project,SUM(cost_cents) cost_cents,SUM(value_cents) value_cents,SUM(value_cents-cost_cents) net_estimate_cents FROM economics GROUP BY project')]
+ if projects is not None:
+  allowed=set(projects)
+  if not allowed or any(p not in TEMPLATES for p in allowed):raise ValueError('Invalid project scope')
+  for key in ('connectors','artifacts','economics','ledger','totals'):out[key]=[r for r in out[key] if r['project'] in allowed]
  return out

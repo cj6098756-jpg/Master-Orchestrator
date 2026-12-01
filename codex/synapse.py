@@ -30,6 +30,11 @@ def create(v,agents):
   for s in steps:c.execute('INSERT INTO steps VALUES(?,?,?,?,?,\'queued\',0,NULL,NULL,2)',(ids[s['key']],w,s['agent'],s['objective'],json.dumps([ids[d] for d in graph[s['key']]])))
   event(c,w,None,'workflow.created')
  return {'id':w}
+def stored_project(workflow_id):
+ if not isinstance(workflow_id,str):return None
+ with conn() as c:
+  r=c.execute('SELECT project FROM workflows WHERE id=?',(workflow_id,)).fetchone()
+ return r['project'] if r else None
 def advance(v,agents):
  w=v['id']
  with conn() as c:
@@ -69,5 +74,16 @@ def control(v):
    else:raise ValueError()
    c.execute('UPDATE steps SET status=? WHERE id=?',(status,r['id']));event(c,w,r['id'],'task.'+status)
  return {'ok':True}
-def snapshot():
- with conn() as c:return {k:[dict(r) for r in c.execute('SELECT * FROM '+k+' ORDER BY rowid DESC'+(' LIMIT 200' if k=='events' else ''))] for k in ('workflows','steps','events')}
+def snapshot(projects=None):
+ with conn() as c:
+  if projects is None:return {k:[dict(r) for r in c.execute('SELECT * FROM '+k+' ORDER BY rowid DESC'+(' LIMIT 200' if k=='events' else ''))] for k in ('workflows','steps','events')}
+  allowed=tuple(projects)
+  if not allowed or any(p not in genesis.PROJECTS for p in allowed):raise ValueError('Invalid project scope')
+  marks=','.join('?'*len(allowed))
+  workflows=[dict(r) for r in c.execute('SELECT * FROM workflows WHERE project IN (%s) ORDER BY rowid DESC'%marks,allowed)]
+  ids=tuple(w['id'] for w in workflows)
+  if not ids:return {'workflows':workflows,'steps':[],'events':[]}
+  holders=','.join('?'*len(ids))
+  steps=[dict(r) for r in c.execute('SELECT * FROM steps WHERE workflow IN (%s) ORDER BY rowid DESC'%holders,ids)]
+  events=[dict(r) for r in c.execute('SELECT * FROM events WHERE workflow IN (%s) ORDER BY rowid DESC LIMIT 200'%holders,ids)]
+  return {'workflows':workflows,'steps':steps,'events':events}

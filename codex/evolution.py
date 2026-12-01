@@ -23,6 +23,11 @@ def create(v):
    if not r or r['project']!=p or r['status']!='approved':raise ValueError('Dependency not approved in project')
   c.execute('INSERT INTO candidates VALUES(?,?,?,?,?,?,?,?,?,?)',(i,p,name,deficiency,version,json.dumps(deps),'candidate',None,None,genesis.now()));event(c,i,'candidate.created')
  return {'id':i}
+def stored_project(candidate_id):
+ if not isinstance(candidate_id,str):return None
+ with conn() as c:
+  r=c.execute('SELECT project FROM candidates WHERE id=?',(candidate_id,)).fetchone()
+ return r['project'] if r else None
 def benchmark(v):
  i=v['id'];cases=v['cases'];evidence=text(v,'evidence');artifact=text(v,'artifact');threshold=v.get('min_gain',0.05)
  if not isinstance(cases,list) or not 3<=len(cases)<=100 or type(threshold) not in (int,float) or not math.isfinite(threshold) or not 0<=threshold<=1:raise ValueError('Invalid benchmark')
@@ -69,5 +74,14 @@ def rollback(v):
    seen.add(d);c.execute("UPDATE candidates SET status='withdrawn' WHERE id=?",(d,));event(c,d,'registry.withdrawn',reason)
    pending.extend(r['id'] for r in c.execute("SELECT id,deps FROM candidates WHERE status='approved'") if d in json.loads(r['deps']))
  return {'withdrawn':sorted(seen)}
-def snapshot():
- with conn() as c:return {'candidates':[dict(r) for r in c.execute('SELECT * FROM candidates ORDER BY created DESC')],'ledger':[dict(r) for r in c.execute('SELECT * FROM ledger ORDER BY seq DESC LIMIT 200')]}
+def snapshot(projects=None):
+ with conn() as c:
+  candidates=[dict(r) for r in c.execute('SELECT * FROM candidates ORDER BY created DESC')]
+  ledger=[dict(r) for r in c.execute('SELECT * FROM ledger ORDER BY seq DESC LIMIT 200')]
+  if projects is not None:
+   allowed=set(projects)
+   if not allowed or any(p not in genesis.PROJECTS for p in allowed):raise ValueError('Invalid project scope')
+   candidates=[r for r in candidates if r['project'] in allowed]
+   visible={r['id'] for r in candidates}
+   ledger=[r for r in ledger if r['candidate'] in visible]
+  return {'candidates':candidates,'ledger':ledger}

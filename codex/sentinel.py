@@ -30,5 +30,20 @@ def policy(v):
  if type(v['stopped']) is not bool or type(v['limit_runs']) is not int or not 0<=v['limit_runs']<=100000:raise ValueError()
  with conn() as c:c.execute('UPDATE policy SET stopped=?,limit_runs=? WHERE id=1',(int(v['stopped']),v['limit_runs']));event(c,'policy.updated',json.dumps(v))
  return {'ok':True}
-def snapshot():
- with conn() as c:return {'policy':dict(c.execute('SELECT * FROM policy').fetchone()),'used':c.execute('SELECT COUNT(*) FROM reservations').fetchone()[0],'audits':[dict(r) for r in c.execute('SELECT * FROM audits ORDER BY created DESC LIMIT 100')],'ledger':[dict(r) for r in c.execute('SELECT * FROM ledger ORDER BY id DESC LIMIT 100')]}
+def snapshot(projects=None):
+ with conn() as c:
+  out={'policy':dict(c.execute('SELECT * FROM policy').fetchone()),'used':c.execute('SELECT COUNT(*) FROM reservations').fetchone()[0],'audits':[dict(r) for r in c.execute('SELECT * FROM audits ORDER BY created DESC LIMIT 100')],'ledger':[dict(r) for r in c.execute('SELECT * FROM ledger ORDER BY id DESC LIMIT 100')]}
+ if projects is None:return out
+ allowed=set(projects)
+ if not allowed or any(p not in genesis.PROJECTS for p in allowed):raise ValueError('Invalid project scope')
+ with genesis.connect() as g:visible={r['id'] for r in g.execute('SELECT id,project FROM runs') if r['project'] in allowed}
+ kept=[]
+ for row in out['ledger']:
+  if str(row['action']).startswith('dispatch.'):
+   if str(row['detail']).split('/',1)[0] in allowed:kept.append(row)
+  elif str(row['action']).startswith('audit.'):
+   if row['detail'] in visible:kept.append(row)
+  else:kept.append(row)
+ out['audits']=[row for row in out['audits'] if row['run_id'] in visible]
+ out['ledger']=kept
+ return out

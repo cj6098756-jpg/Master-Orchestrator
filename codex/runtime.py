@@ -23,10 +23,17 @@ def tick(agents):
    result=synapse.advance({'id':w[0]},agents)
    if result['status']!='no_ready_step':return result
  return None
-def status():
+def status(projects=None):
  with synapse.conn() as c:
   enabled=[r[0] for r in c.execute('SELECT workflow FROM automation WHERE enabled=1')]
   counts={r[0]:r[1] for r in c.execute('SELECT status,count(*) FROM steps GROUP BY status')}
+  if projects is not None:
+   allowed=set(projects)
+   owned={r['id'] for r in c.execute('SELECT id,project FROM workflows') if r['project'] in allowed}
+   enabled=[i for i in enabled if i in owned]
+   counts={}
+   for status,project in c.execute('SELECT s.status,w.project FROM steps s JOIN workflows w ON w.id=s.workflow'):
+    if project in allowed:counts[status]=counts.get(status,0)+1
  return {'enabled_workflows':enabled,'step_counts':counts,'worker':dict(STATE),'mode':'fixture only'}
 STATE={'running':False,'last_tick':None,'last_error':None}
 def worker(agents):

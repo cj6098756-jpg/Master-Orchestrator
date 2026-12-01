@@ -57,16 +57,22 @@ class Handler(BaseHTTPRequestHandler):
   values=qs['project']
   if len(values)!=1 or values[0] not in who['projects']:self.reply(403,{'error':'Forbidden'});return None
   return (values[0],)
+ def allow_stored(self,who,body,project):
+  if not isinstance(body,dict) or project is None:return True
+  if project not in who['projects'] or ('project' in body and body['project']!=project):self.reply(403,{'error':'Forbidden'});return False
+  return True
  def do_GET(self):
   path,qs=self.route()
   if path=='/api/collective':
-   if self.authorize('collective.snapshot'):return self.reply(200,collective.snapshot())
+   who=self.authorize('collective.snapshot')
+   if who:return self.reply(200,collective.snapshot(who['projects']))
    return
   if path=='/api/awakening':
    if self.authorize('awakening.registry'):return self.reply(200,awakening.registry())
    return
   if path=='/api/runtime':
-   if self.authorize('runtime.status'):return self.reply(200,runtime.status())
+   who=self.authorize('runtime.status')
+   if who:return self.reply(200,runtime.status(who['projects']))
    return
   if path=='/api/resilience':
    if self.authorize('resilience.health'):return self.reply(200,resilience.health())
@@ -75,22 +81,28 @@ class Handler(BaseHTTPRequestHandler):
  def get_impl(self,path,qs):
   if path=='/':return self.send(200,(ROOT/'index.html').read_bytes(),'text/html; charset=utf-8')
   if path=='/api/enterprise':
-   if self.authorize('enterprise.snapshot'):return self.reply(200,enterprise.snapshot())
+   who=self.authorize('enterprise.snapshot')
+   if who:return self.reply(200,enterprise.snapshot(who['projects']))
    return
   if path=='/api/evolution':
-   if self.authorize('evolution.snapshot'):return self.reply(200,evolution.snapshot())
+   who=self.authorize('evolution.snapshot')
+   if who:return self.reply(200,evolution.snapshot(who['projects']))
    return
   if path=='/api/sentinel':
-   if self.authorize('sentinel.snapshot'):return self.reply(200,sentinel.snapshot())
+   who=self.authorize('sentinel.snapshot')
+   if who:return self.reply(200,sentinel.snapshot(who['projects']))
    return
   if path=='/api/sentinel/review-queue':
-   if not self.authorize('sentinel.review-queue'):return
-   return self.reply(200,{'runs':[r for r in genesis.snapshot()['runs'] if r['status']=='review']})
+   who=self.authorize('sentinel.review-queue')
+   if not who:return
+   return self.reply(200,{'runs':[r for r in genesis.snapshot(who['projects'])['runs'] if r['status']=='review']})
   if path=='/api/nexus':
-   if self.authorize('nexus.snapshot'):return self.reply(200,nexus.snapshot())
+   who=self.authorize('nexus.snapshot')
+   if who:return self.reply(200,nexus.snapshot(who['projects']))
    return
   if path=='/api/synapse':
-   if self.authorize('synapse.snapshot'):return self.reply(200,synapse.snapshot())
+   who=self.authorize('synapse.snapshot')
+   if who:return self.reply(200,synapse.snapshot(who['projects']))
    return
   if path=='/api/vault':
    who=self.authorize('vault.snapshot')
@@ -99,7 +111,8 @@ class Handler(BaseHTTPRequestHandler):
    if scope is None:return
    return self.reply(200,vault.snapshot(scope))
   if path=='/api/genesis':
-   if self.authorize('genesis.snapshot'):return self.reply(200,genesis.snapshot())
+   who=self.authorize('genesis.snapshot')
+   if who:return self.reply(200,genesis.snapshot(who['projects']))
    return
   if path!='/api/workspace':return self.reply(404,{})
   if not self.authorize('workspace.read'):return
@@ -123,6 +136,7 @@ class Handler(BaseHTTPRequestHandler):
    try:
     body=self.payload(who,1000)
     if body is None:return
+    if not self.allow_stored(who,body,synapse.stored_project(body.get('id') if isinstance(body,dict) else None)):return
     return self.reply(200,runtime.configure(body))
    except (ValueError,KeyError,TypeError):return self.reply(400,{'error':'Invalid fixture automation request'})
   if path.startswith('/api/resilience/'):
@@ -144,6 +158,7 @@ class Handler(BaseHTTPRequestHandler):
    try:
     body=self.payload(who,30000)
     if body is None:return
+    if action=='deliver' and not self.allow_stored(who,body,genesis.stored_project(body.get('run_id') if isinstance(body,dict) else None)):return
     return self.reply(200,enterprise.launch(body,AGENTS) if action=='launch' else getattr(enterprise,action)(body))
    except (ValueError,KeyError,TypeError):return self.reply(400,{'error':'Invalid enterprise request or state'})
   if path.startswith('/api/evolution/'):
@@ -154,6 +169,7 @@ class Handler(BaseHTTPRequestHandler):
    try:
     body=self.payload(who,30000)
     if body is None:return
+    if action!='create' and not self.allow_stored(who,body,evolution.stored_project(body.get('id') if isinstance(body,dict) else None)):return
     return self.reply(200,getattr(evolution,action)(body))
    except (ValueError,KeyError,TypeError):return self.reply(400,{'error':'Invalid evolution request or state'})
   if path=='/api/sentinel/audit':
@@ -162,6 +178,7 @@ class Handler(BaseHTTPRequestHandler):
    try:
     body=self.payload(who,30000)
     if body is None:return
+    if not self.allow_stored(who,body,genesis.stored_project(body.get('id') if isinstance(body,dict) else None)):return
     return self.reply(200,sentinel.audit(body))
    except (ValueError,KeyError,TypeError):return self.reply(400,{'error':'Invalid audit'})
   if path not in ('/api/sentinel/policy','/api/synapse/create','/api/synapse/advance','/api/synapse/control','/api/genesis/run','/api/genesis/review','/api/vault/create','/api/vault/review','/api/vault/grant','/api/vault/retrieve'):return self.reply(404,{})
@@ -173,10 +190,15 @@ class Handler(BaseHTTPRequestHandler):
    if body is None:return
    if path=='/api/sentinel/policy':return self.reply(200,sentinel.policy(body))
    if path.startswith('/api/synapse/'):
-    step=path.rsplit('/',1)[1];return self.reply(200,synapse.control(body) if step=='control' else getattr(synapse,step)(body,AGENTS))
+    step=path.rsplit('/',1)[1]
+    if step in ('advance','control') and not self.allow_stored(who,body,synapse.stored_project(body.get('id') if isinstance(body,dict) else None)):return
+    return self.reply(200,synapse.control(body) if step=='control' else getattr(synapse,step)(body,AGENTS))
    if path.startswith('/api/vault/'):
-    step=path.rsplit('/',1)[1];result={'records':vault.retrieve(body['agent'],body['project'],body.get('query',''))} if step=='retrieve' else getattr(vault,step)(body)
+    step=path.rsplit('/',1)[1]
+    if step=='review' and not self.allow_stored(who,body,vault.stored_project(body.get('id') if isinstance(body,dict) else None)):return
+    result={'records':vault.retrieve(body['agent'],body['project'],body.get('query',''))} if step=='retrieve' else getattr(vault,step)(body)
     return self.reply(200,result)
+   if path.endswith('/review') and not self.allow_stored(who,body,genesis.stored_project(body.get('id') if isinstance(body,dict) else None)):return
    result=genesis.run(body,AGENTS) if path.endswith('/run') else genesis.review(body)
    self.reply(200,result)
   except (ValueError,KeyError,TypeError):self.reply(400,{'error':'Invalid request or approval state'})

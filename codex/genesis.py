@@ -38,6 +38,11 @@ def run(v,agents):
  except Exception:out='Execution failed; inspect provider configuration or connectivity.';status='failed';kind='task.failed'
  with connect() as c:c.execute('UPDATE runs SET status=?,output=? WHERE id=?',(status,out,id));event(c,id,kind)
  return {'id':id,'status':status}
+def stored_project(run_id):
+ if not isinstance(run_id,str):return None
+ with connect() as c:
+  r=c.execute('SELECT project FROM runs WHERE id=?',(run_id,)).fetchone()
+ return r['project'] if r else None
 def review(v):
  if v.get("decision")=="approve":
   import sentinel
@@ -49,5 +54,14 @@ def review(v):
   if status=='human-approved':
    c.execute('INSERT INTO memory VALUES(?,?,?,?,?)',(str(uuid.uuid4()),r['project'],r['agent'].split('-')[0],r['id'],r['output']));event(c,r['id'],'memory.write')
  return {'status':status}
-def snapshot():
- with connect() as c:return {k:[dict(r) for r in c.execute('SELECT * FROM '+k+' ORDER BY rowid DESC LIMIT 100')] for k in ('runs','events','memory')}
+def snapshot(projects=None):
+ with connect() as c:
+  if projects is None:return {k:[dict(r) for r in c.execute('SELECT * FROM '+k+' ORDER BY rowid DESC LIMIT 100')] for k in ('runs','events','memory')}
+  allowed=tuple(projects)
+  if not allowed or any(p not in PROJECTS for p in allowed):raise ValueError('Invalid project scope')
+  marks=','.join('?'*len(allowed))
+  runs=[dict(r) for r in c.execute('SELECT * FROM runs WHERE project IN (%s) ORDER BY rowid DESC LIMIT 100'%marks,allowed)]
+  memory=[dict(r) for r in c.execute('SELECT * FROM memory WHERE project IN (%s) ORDER BY rowid DESC LIMIT 100'%marks,allowed)]
+  ids=tuple(r['id'] for r in runs)
+  events=[dict(r) for r in c.execute('SELECT * FROM events WHERE run_id IN (%s) ORDER BY rowid DESC LIMIT 100'%(','.join('?'*len(ids))),ids)] if ids else []
+  return {'runs':runs,'events':events,'memory':memory}

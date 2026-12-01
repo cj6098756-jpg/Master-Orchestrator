@@ -33,6 +33,11 @@ def create(v):
    root=r['root'];version=r['version']+1
   c.execute('INSERT INTO records VALUES(?,?,?,?,?,?,?,?,?,?,?)',(id,root,version,p,l,n,t,b,s,'draft',now()));event(c,'record.created','operator',id)
  return {'id':id,'version':version}
+def stored_project(record_id):
+ if not isinstance(record_id,str):return None
+ with conn() as c:
+  r=c.execute('SELECT project FROM records WHERE id=?',(record_id,)).fetchone()
+ return r['project'] if r else None
 def review(v):
  with conn() as c:
   c.execute('BEGIN IMMEDIATE');r=c.execute('SELECT * FROM records WHERE id=?',(v['id'],)).fetchone();decision=v['decision']

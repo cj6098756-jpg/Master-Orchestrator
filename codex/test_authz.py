@@ -1,4 +1,4 @@
-import json, os, socket, subprocess, sys, tempfile, shutil, time, urllib.error, urllib.request
+import json, os, socket, sqlite3, subprocess, sys, tempfile, shutil, time, urllib.error, urllib.request
 from pathlib import Path
 token='operator-test-secret-123456789'
 reviewer='reviewer-test-secret-123456789'
@@ -72,6 +72,12 @@ with tempfile.TemporaryDirectory() as tmp:
   assert jw[0]==200,jw
   both=call(port,'vault')[1]
   assert {r['project'] for r in both['records']}=={'RENKO-ATLAS','JW'}
+  jw_flow=call(port,'synapse/create',{'project':'JW','name':'Private flow','steps':[{'key':'a','agent':'B02-A01','objective':'jw-workflow-objective'}]})
+  assert jw_flow[0]==200,jw_flow
+  renko_flow=call(port,'synapse/create',{'project':'RENKO-ATLAS','name':'Visible flow','steps':[{'key':'a','agent':'B02-A01','objective':'renko-workflow-objective'}]})
+  assert renko_flow[0]==200,renko_flow
+  jw_run=call(port,'genesis/run',{'project':'JW','agent':'B02-A01','objective':'jw-run-objective','mode':'fixture'})
+  assert jw_run[0]==200 and jw_run[1]['status']=='review',jw_run
  finally:stop(proc)
  port=free_port();proc=start(tmp,port,'RENKO-ATLAS')
  try:
@@ -86,5 +92,23 @@ with tempfile.TemporaryDirectory() as tmp:
   scoped=call(port,'vault?project=RENKO-ATLAS')
   assert scoped[0]==200 and {r['project'] for r in scoped[1]['records']}=={'RENKO-ATLAS'}
   assert call(port,'vault/retrieve',{'agent':'B02-A01','project':'JW'})[0]==403
+  syn=call(port,'synapse')
+  assert syn[0]==200 and 'jw-workflow-objective' not in json.dumps(syn[1]) and 'renko-workflow-objective' in json.dumps(syn[1])
+  assert jw_flow[1]['id'] not in [w['id'] for w in syn[1]['workflows']]
+  nexus=call(port,'nexus')
+  assert nexus[0]==200 and 'Private flow' not in json.dumps(nexus[1]) and 'Visible flow' in json.dumps(nexus[1])
+  gen=call(port,'genesis')
+  assert gen[0]==200 and 'jw-run-objective' not in json.dumps(gen[1])
+  assert call(port,'vault/review',{'id':jw[1]['id'],'decision':'approve'})[0]==403
+  assert call(port,'synapse/advance',{'id':jw_flow[1]['id'],'project':'RENKO-ATLAS'})[0]==403
+  assert call(port,'synapse/advance',{'id':renko_flow[1]['id']})[0]==200
+  assert call(port,'genesis/review',{'id':jw_run[1]['id'],'decision':'approve'})[0]==403
+  assert call(port,'runtime/configure',{'id':jw_flow[1]['id'],'enabled':True})[0]==403
+  assert call(port,'sentinel/audit',{'id':jw_run[1]['id'],'decision':'pass','evidence':'cross project audit attempt'},reviewer)[0]==403
+  queue=call(port,'sentinel/review-queue',key=reviewer)
+  assert queue[0]==200 and jw_run[1]['id'] not in [r['id'] for r in queue[1]['runs']]
+  with sqlite3.connect(tmp/'vault.sqlite3') as c:assert c.execute('SELECT status FROM records WHERE id=?',(jw[1]['id'],)).fetchone()[0]=='draft'
+  with sqlite3.connect(tmp/'synapse.sqlite3') as c:assert c.execute('SELECT status FROM steps WHERE workflow=?',(jw_flow[1]['id'],)).fetchone()[0]=='queued'
+  with sqlite3.connect(tmp/'genesis.sqlite3') as c:assert c.execute('SELECT status FROM runs WHERE id=?',(jw_run[1]['id'],)).fetchone()[0]=='review'
  finally:stop(proc)
-print('PASS: principal denial, project scope, forged agent, forged project, revoked grant')
+print('PASS: principal denial, stored project scope, workflow snapshot filter, revoked grant')

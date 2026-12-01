@@ -43,6 +43,11 @@ def inspect(tid):
     if a['skill']==b['skill'] and a['result']!=b['result']:conflicts.append([a['run_id'],b['run_id']])
   return {**t,'members':members,'approved_findings':approved,'differences':conflicts,'ready_for_synthesis':len(members)>=2 and len(approved)==len(members) and not conflicts,'note':'Differences may reflect different inputs; human reconciliation required. Findings bundle is not an independently verified synthesis.'}
 
-def snapshot():
+def snapshot(projects=None):
  with genesis.connect() as c:ids=[r[0] for r in c.execute('SELECT id FROM teams ORDER BY created DESC LIMIT 30')]
- return {'teams':[inspect(i) for i in ids]}
+ teams=[inspect(i) for i in ids]
+ if projects is not None:
+  allowed=set(projects)
+  if not allowed or any(p not in genesis.PROJECTS for p in allowed):raise ValueError('Invalid project scope')
+  teams=[t for t in teams if t['project'] in allowed]
+ return {'teams':teams}
