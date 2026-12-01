@@ -57,5 +57,24 @@ def retrieve(a,p,query=''):
   terms=set(query.lower().split());rows=sorted(rows,key=lambda r:len(terms & set((r['title']+' '+r['content']).lower().split())),reverse=True)[:5]
   for r in rows:event(c,'memory.read',a,r['id'])
   return [{'id':r['id'],'title':r['title'],'content':r['content'][:3000],'source':r['source'],'version':r['version']} for r in rows]
-def snapshot():
- with conn() as c:return {'banks':BANKS,'agents':AGENTS,'records':[dict(r) for r in c.execute('SELECT * FROM records ORDER BY created DESC LIMIT 200')],'grants':[dict(r) for r in c.execute('SELECT * FROM grants')],'ledger':[dict(r) for r in c.execute('SELECT * FROM ledger ORDER BY id DESC LIMIT 100')]}
+def snapshot(projects=None):
+ with conn() as c:
+  if projects is None:
+   records=[dict(r) for r in c.execute('SELECT * FROM records ORDER BY created DESC LIMIT 200')]
+   grants=[dict(r) for r in c.execute('SELECT * FROM grants')]
+   ledger=[dict(r) for r in c.execute('SELECT * FROM ledger ORDER BY id DESC LIMIT 100')]
+  else:
+   allowed=tuple(projects)
+   if not allowed or any(p not in PROJECTS for p in allowed):raise ValueError('Invalid project scope')
+   marks=','.join('?'*len(allowed))
+   records=[dict(r) for r in c.execute(f'SELECT * FROM records WHERE project IN ({marks}) ORDER BY created DESC LIMIT 200',allowed)]
+   grants=[dict(r) for r in c.execute(f'SELECT * FROM grants WHERE project IN ({marks})',allowed)]
+   visible={r['id'] for r in records}
+   ledger=[]
+   for row in c.execute('SELECT * FROM ledger ORDER BY id DESC LIMIT 100'):
+    item=dict(row)
+    if str(item['action']).startswith('grant.'):
+     parts=str(item['record_id']).split('/')
+     if len(parts)==3 and parts[1] in allowed:ledger.append(item)
+    elif item['record_id'] in visible:ledger.append(item)
+  return {'banks':BANKS,'agents':AGENTS,'records':records,'grants':grants,'ledger':ledger}

@@ -1,9 +1,10 @@
-import os, sqlite3, json, hmac, re
+import os, sqlite3, json
 import resilience, runtime, threading
 import awakening, collective
-import genesis, vault, synapse, nexus, sentinel, evolution, enterprise
+import genesis, vault, synapse, nexus, sentinel, evolution, enterprise, authz
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from urllib.parse import parse_qs, urlparse
 ROOT=Path(__file__).resolve().parent
 TOKEN=os.environ.get('CODEX_TOKEN','')
 if len(TOKEN)<24: raise SystemExit('Set CODEX_TOKEN to a random secret of at least 24 characters')
@@ -31,132 +32,165 @@ class Handler(BaseHTTPRequestHandler):
  def send(self,status,data,kind='application/json'):
   self.send_response(status);self.send_header('Content-Type',kind);self.send_header('Cache-Control','no-store');self.send_header('X-Content-Type-Options','nosniff');self.end_headers();self.wfile.write(data)
  def reply(self,status,obj):self.send(status,json.dumps(obj).encode())
- def auth(self):
-  if not hmac.compare_digest(self.headers.get('Authorization',''),'Bearer '+TOKEN):self.reply(401,{'error':'Unauthorized'});return False
+ def route(self):
+  parsed=urlparse(self.path);return parsed.path, parse_qs(parsed.query)
+ def authorize(self,action):
+  try:who=authz.resolve(self.headers.get('Authorization',''),TOKEN,REVIEWER)
+  except TypeError:who=None
+  if not who:self.reply(401,{'error':'Unauthorized'});return None
+  if not authz.permits(who,action):self.reply(403,{'error':'Forbidden'});return None
+  return who
+ def scope(self,who,body):
+  if isinstance(body,dict) and 'project' in body and body['project'] not in who['projects']:self.reply(403,{'error':'Forbidden'});return False
+  if isinstance(body,dict) and 'agent' in body and body['agent'] not in AGENTS:self.reply(400,{'error':'Invalid request or approval state'});return False
   return True
+ def payload(self,who,limit):
+  try:
+   n=int(self.headers.get('Content-Length','0'))
+   if not 0<n<=limit:self.reply(413,{});return None
+   body=json.loads(self.rfile.read(n))
+  except (ValueError,TypeError):self.reply(400,{'error':'Invalid request or approval state'});return None
+  if not self.scope(who,body):return None
+  return body
+ def project_scope(self,who,qs):
+  if 'project' not in qs:return who['projects']
+  values=qs['project']
+  if len(values)!=1 or values[0] not in who['projects']:self.reply(403,{'error':'Forbidden'});return None
+  return (values[0],)
  def do_GET(self):
-  if self.path=="/api/collective":
-   if self.auth():return self.reply(200,collective.snapshot())
+  path,qs=self.route()
+  if path=='/api/collective':
+   if self.authorize('collective.snapshot'):return self.reply(200,collective.snapshot())
    return
-  if self.path=='/api/awakening':
-   if self.auth():return self.reply(200,awakening.registry())
+  if path=='/api/awakening':
+   if self.authorize('awakening.registry'):return self.reply(200,awakening.registry())
    return
-  if self.path=='/api/runtime':
-   if self.auth():return self.reply(200,runtime.status())
+  if path=='/api/runtime':
+   if self.authorize('runtime.status'):return self.reply(200,runtime.status())
    return
-  if self.path=='/api/resilience':
-   if self.auth():return self.reply(200,resilience.health())
+  if path=='/api/resilience':
+   if self.authorize('resilience.health'):return self.reply(200,resilience.health())
    return
-  return self.get_impl()
- def get_impl(self):
-  if self.path=='/':return self.send(200,(ROOT/'index.html').read_bytes(),'text/html; charset=utf-8')
-  if self.path=='/api/enterprise':
-   if self.auth():return self.reply(200,enterprise.snapshot())
+  return self.get_impl(path,qs)
+ def get_impl(self,path,qs):
+  if path=='/':return self.send(200,(ROOT/'index.html').read_bytes(),'text/html; charset=utf-8')
+  if path=='/api/enterprise':
+   if self.authorize('enterprise.snapshot'):return self.reply(200,enterprise.snapshot())
    return
-  if self.path=='/api/evolution':
-   if self.auth():return self.reply(200,evolution.snapshot())
+  if path=='/api/evolution':
+   if self.authorize('evolution.snapshot'):return self.reply(200,evolution.snapshot())
    return
-  if self.path=='/api/sentinel':
-   if self.auth():return self.reply(200,sentinel.snapshot())
+  if path=='/api/sentinel':
+   if self.authorize('sentinel.snapshot'):return self.reply(200,sentinel.snapshot())
    return
-  if self.path=='/api/sentinel/review-queue':
-   if not REVIEWER or not hmac.compare_digest(self.headers.get('Authorization',''),'Bearer '+REVIEWER):return self.reply(401,{})
+  if path=='/api/sentinel/review-queue':
+   if not self.authorize('sentinel.review-queue'):return
    return self.reply(200,{'runs':[r for r in genesis.snapshot()['runs'] if r['status']=='review']})
-  if self.path=='/api/nexus':
-   if self.auth():return self.reply(200,nexus.snapshot())
+  if path=='/api/nexus':
+   if self.authorize('nexus.snapshot'):return self.reply(200,nexus.snapshot())
    return
-  if self.path=='/api/synapse':
-   if self.auth():return self.reply(200,synapse.snapshot())
+  if path=='/api/synapse':
+   if self.authorize('synapse.snapshot'):return self.reply(200,synapse.snapshot())
    return
-  if self.path=='/api/vault':
-   if self.auth():return self.reply(200,vault.snapshot())
+  if path=='/api/vault':
+   who=self.authorize('vault.snapshot')
+   if not who:return
+   scope=self.project_scope(who,qs)
+   if scope is None:return
+   return self.reply(200,vault.snapshot(scope))
+  if path=='/api/genesis':
+   if self.authorize('genesis.snapshot'):return self.reply(200,genesis.snapshot())
    return
-  if self.path=='/api/genesis':
-   if self.auth():return self.reply(200,genesis.snapshot())
-   return
-  if self.path!='/api/workspace':return self.reply(404,{})
-  if not self.auth():return
+  if path!='/api/workspace':return self.reply(404,{})
+  if not self.authorize('workspace.read'):return
   with sqlite3.connect(DB) as c:r,d=c.execute('SELECT revision,data FROM workspace WHERE id=1').fetchone()
   self.reply(200,{'revision':r,'state':json.loads(d) if d else None})
  def do_POST(self):
   with resilience.LOCK:return self.post_impl()
  def post_impl(self):
-  if self.path=="/api/collective/launch":
-   if not self.auth():return
+  path,_=self.route()
+  if path=='/api/collective/launch':
+   who=self.authorize('collective.launch')
+   if not who:return
    try:
-    n=int(self.headers.get("Content-Length","0"))
-    if not 0<n<=100000:return self.reply(413,{})
-    return self.reply(200,collective.launch(json.loads(self.rfile.read(n)),AGENTS))
-   except (ValueError,KeyError,TypeError):return self.reply(400,{"error":"Invalid team or skill payload"})
-  if self.path=="/api/runtime/configure":
-   if not self.auth():return
+    body=self.payload(who,100000)
+    if body is None:return
+    return self.reply(200,collective.launch(body,AGENTS))
+   except (ValueError,KeyError,TypeError):return self.reply(400,{'error':'Invalid team or skill payload'})
+  if path=='/api/runtime/configure':
+   who=self.authorize('runtime.configure')
+   if not who:return
    try:
-    n=int(self.headers.get("Content-Length","0"))
-    if not 0<n<=1000:return self.reply(413,{})
-    return self.reply(200,runtime.configure(json.loads(self.rfile.read(n))))
-   except (ValueError,KeyError,TypeError):return self.reply(400,{"error":"Invalid fixture automation request"})
-  if self.path.startswith("/api/resilience/"):
-   if not self.auth():return
+    body=self.payload(who,1000)
+    if body is None:return
+    return self.reply(200,runtime.configure(body))
+   except (ValueError,KeyError,TypeError):return self.reply(400,{'error':'Invalid fixture automation request'})
+  if path.startswith('/api/resilience/'):
+   action=path.rsplit('/',1)[1]
+   if action not in ('backup','verify'):return self.reply(404,{})
+   who=self.authorize('resilience.'+action)
+   if not who:return
    try:
-    n=int(self.headers.get("Content-Length","0"))
-    if not 0<n<=1000:return self.reply(413,{})
-    v=json.loads(self.rfile.read(n))
-    if self.path.endswith("/backup"):return self.reply(200,resilience.backup())
-    if self.path.endswith("/verify"):return self.reply(200,resilience.verify(v["id"]))
-    return self.reply(404,{})
-   except (ValueError,KeyError,TypeError,OSError,sqlite3.Error):return self.reply(400,{"error":"Maintenance request failed"})
-  if self.path.startswith('/api/enterprise/'):
-   if not self.auth():return
-   action=self.path.rsplit('/',1)[1]
+    body=self.payload(who,1000)
+    if body is None:return
+    if action=='backup':return self.reply(200,resilience.backup())
+    return self.reply(200,resilience.verify(body['id']))
+   except (ValueError,KeyError,TypeError,OSError,sqlite3.Error):return self.reply(400,{'error':'Maintenance request failed'})
+  if path.startswith('/api/enterprise/'):
+   action=path.rsplit('/',1)[1]
    if action not in ('register','launch','deliver','record'):return self.reply(404,{})
+   who=self.authorize('enterprise.'+action)
+   if not who:return
    try:
-    n=int(self.headers.get('Content-Length','0'))
-    if not 0<n<=30000:return self.reply(413,{})
-    v=json.loads(self.rfile.read(n))
-    return self.reply(200,enterprise.launch(v,AGENTS) if action=='launch' else getattr(enterprise,action)(v))
+    body=self.payload(who,30000)
+    if body is None:return
+    return self.reply(200,enterprise.launch(body,AGENTS) if action=='launch' else getattr(enterprise,action)(body))
    except (ValueError,KeyError,TypeError):return self.reply(400,{'error':'Invalid enterprise request or state'})
-  if self.path.startswith('/api/evolution/'):
-   action=self.path.rsplit('/',1)[1]
+  if path.startswith('/api/evolution/'):
+   action=path.rsplit('/',1)[1]
    if action not in ('create','benchmark','audit','promote','rollback'):return self.reply(404,{})
-   if action=='audit':
-    if not REVIEWER or not hmac.compare_digest(self.headers.get('Authorization',''),'Bearer '+REVIEWER):return self.reply(401,{})
-   elif not self.auth():return
+   who=self.authorize('evolution.'+action)
+   if not who:return
    try:
-    n=int(self.headers.get('Content-Length','0'))
-    if not 0<n<=30000:return self.reply(413,{})
-    return self.reply(200,getattr(evolution,action)(json.loads(self.rfile.read(n))))
+    body=self.payload(who,30000)
+    if body is None:return
+    return self.reply(200,getattr(evolution,action)(body))
    except (ValueError,KeyError,TypeError):return self.reply(400,{'error':'Invalid evolution request or state'})
-  if self.path=='/api/sentinel/audit':
-   if not REVIEWER or not hmac.compare_digest(self.headers.get('Authorization',''),'Bearer '+REVIEWER):return self.reply(401,{})
+  if path=='/api/sentinel/audit':
+   who=self.authorize('sentinel.audit')
+   if not who:return
    try:
-    n=int(self.headers.get('Content-Length','0'))
-    if not 0<n<=30000:return self.reply(413,{})
-    return self.reply(200,sentinel.audit(json.loads(self.rfile.read(n))))
+    body=self.payload(who,30000)
+    if body is None:return
+    return self.reply(200,sentinel.audit(body))
    except (ValueError,KeyError,TypeError):return self.reply(400,{'error':'Invalid audit'})
-  if self.path not in ('/api/sentinel/policy','/api/synapse/create','/api/synapse/advance','/api/synapse/control','/api/genesis/run','/api/genesis/review','/api/vault/create','/api/vault/review','/api/vault/grant','/api/vault/retrieve'):return self.reply(404,{})
-  if not self.auth():return
+  if path not in ('/api/sentinel/policy','/api/synapse/create','/api/synapse/advance','/api/synapse/control','/api/genesis/run','/api/genesis/review','/api/vault/create','/api/vault/review','/api/vault/grant','/api/vault/retrieve'):return self.reply(404,{})
+  action={'/api/sentinel/policy':'sentinel.policy','/api/synapse/create':'synapse.create','/api/synapse/advance':'synapse.advance','/api/synapse/control':'synapse.control','/api/genesis/run':'genesis.run','/api/genesis/review':'genesis.review','/api/vault/create':'vault.create','/api/vault/review':'vault.review','/api/vault/grant':'vault.grant','/api/vault/retrieve':'vault.retrieve'}[path]
+  who=self.authorize(action)
+  if not who:return
   try:
-   n=int(self.headers.get('Content-Length','0'))
-   if not 0<n<=30000:return self.reply(413,{})
-   v=json.loads(self.rfile.read(n))
-   if self.path=='/api/sentinel/policy':return self.reply(200,sentinel.policy(v))
-   if self.path.startswith('/api/synapse/'):
-    action=self.path.rsplit('/',1)[1];return self.reply(200,synapse.control(v) if action=='control' else getattr(synapse,action)(v,AGENTS))
-   if self.path.startswith('/api/vault/'):
-    action=self.path.rsplit('/',1)[1];result={'records':vault.retrieve(v['agent'],v['project'],v.get('query',''))} if action=='retrieve' else getattr(vault,action)(v)
+   body=self.payload(who,30000)
+   if body is None:return
+   if path=='/api/sentinel/policy':return self.reply(200,sentinel.policy(body))
+   if path.startswith('/api/synapse/'):
+    step=path.rsplit('/',1)[1];return self.reply(200,synapse.control(body) if step=='control' else getattr(synapse,step)(body,AGENTS))
+   if path.startswith('/api/vault/'):
+    step=path.rsplit('/',1)[1];result={'records':vault.retrieve(body['agent'],body['project'],body.get('query',''))} if step=='retrieve' else getattr(vault,step)(body)
     return self.reply(200,result)
-   result=genesis.run(v,AGENTS) if self.path.endswith('/run') else genesis.review(v)
+   result=genesis.run(body,AGENTS) if path.endswith('/run') else genesis.review(body)
    self.reply(200,result)
   except (ValueError,KeyError,TypeError):self.reply(400,{'error':'Invalid request or approval state'})
  def do_PUT(self):
   with resilience.LOCK:return self.put_impl()
  def put_impl(self):
-  if self.path!='/api/workspace':return self.reply(404,{})
-  if not self.auth():return
+  path,_=self.route()
+  if path!='/api/workspace':return self.reply(404,{})
+  who=self.authorize('workspace.write')
+  if not who:return
   try:
-   n=int(self.headers.get('Content-Length','0'))
-   if not 0<n<=5_000_000:return self.reply(413,{})
-   v=json.loads(self.rfile.read(n));s=v['state'];r=v['revision']
+   body=self.payload(who,5_000_000)
+   if body is None:return
+   s=body['state'];r=body['revision']
    if not isinstance(r,int) or not isinstance(s,dict) or not all(isinstance(s.get(k),dict) for k in ('tasks','agents')) or not all(isinstance(s.get(k,[]),list) for k in ('events','lab','skills')):raise ValueError()
   except (ValueError,KeyError,TypeError):return self.reply(400,{'error':'Invalid workspace'})
   with sqlite3.connect(DB) as c:
@@ -164,7 +198,10 @@ class Handler(BaseHTTPRequestHandler):
    if cur.rowcount!=1:return self.reply(409,{'error':'Revision conflict'})
   self.reply(200,{'revision':r+1})
 if __name__=='__main__':
- server=ThreadingHTTPServer((os.environ.get('CODEX_BIND','127.0.0.1'),8765),Handler)
+ try:port=int(os.environ.get('CODEX_PORT','8765'))
+ except ValueError:raise SystemExit('Invalid CODEX_PORT')
+ if not 0<port<65536:raise SystemExit('Invalid CODEX_PORT')
+ server=ThreadingHTTPServer((os.environ.get('CODEX_BIND','127.0.0.1'),port),Handler)
  resilience.recover()
  threading.Thread(target=runtime.worker,args=(AGENTS,),daemon=True).start()
  try:server.serve_forever()
