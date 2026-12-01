@@ -1,0 +1,4188 @@
+{
+  "baseline": "2.3",
+  "packages": [
+    {
+      "id": "F00",
+      "name": "Foundational Infrastructure",
+      "groups": [
+        {
+          "title": "System architecture",
+          "tasks": [
+            {
+              "id": "F00.1.1",
+              "title": "Define enterprise architecture specification",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "F00.1.2",
+              "title": "Define repository and directory structure",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "F00.1.3",
+              "title": "Establish development, staging and production environments",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "F00.1.4",
+              "title": "Define service boundaries and interfaces",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "F00.1.5",
+              "title": "Create architecture decision register",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            }
+          ]
+        },
+        {
+          "title": "Compute infrastructure",
+          "tasks": [
+            {
+              "id": "F00.2.1",
+              "title": "Configure execution environments",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "F00.2.2",
+              "title": "Build model-provider adapters",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "F00.2.3",
+              "title": "Implement model selection and routing",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "F00.2.4",
+              "title": "Configure resource quotas",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "F00.2.5",
+              "title": "Implement compute failure recovery",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            }
+          ]
+        },
+        {
+          "title": "Database infrastructure",
+          "tasks": [
+            {
+              "id": "F00.3.1",
+              "title": "Configure relational database",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "F00.3.2",
+              "title": "Configure vector retrieval",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "F00.3.3",
+              "title": "Configure knowledge graph storage",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "F00.3.4",
+              "title": "Configure artifact storage",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "F00.3.5",
+              "title": "Implement database migrations",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            }
+          ]
+        },
+        {
+          "title": "Communication infrastructure",
+          "tasks": [
+            {
+              "id": "F00.4.1",
+              "title": "Build event bus",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "F00.4.2",
+              "title": "Define message envelope schema",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "F00.4.3",
+              "title": "Implement task queues",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "F00.4.4",
+              "title": "Implement retry and dead-letter queues",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "F00.4.5",
+              "title": "Implement event replay and idempotency",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            }
+          ]
+        },
+        {
+          "title": "Development infrastructure",
+          "tasks": [
+            {
+              "id": "F00.5.1",
+              "title": "Establish source control",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "F00.5.2",
+              "title": "Configure automated testing",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "F00.5.3",
+              "title": "Configure deployment pipeline",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "F00.5.4",
+              "title": "Implement environment configuration",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "F00.5.5",
+              "title": "Establish secrets management",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B01",
+      "name": "Master Orchestrator",
+      "groups": [
+        {
+          "title": "Atomic agents",
+          "tasks": [
+            {
+              "id": "B01.1.1",
+              "title": "Objective decomposition",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B01.1.2",
+              "title": "Task allocation",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B01.1.3",
+              "title": "Dependency mapping",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B01.1.4",
+              "title": "Resource scheduling",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B01.1.5",
+              "title": "Progress monitoring",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B01.1.6",
+              "title": "Escalation management",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            }
+          ]
+        },
+        {
+          "title": "Specialized memory banks",
+          "tasks": [
+            {
+              "id": "B01.2.1",
+              "title": "Objective registry",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B01.2.2",
+              "title": "Task and dependency bank",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B01.2.3",
+              "title": "Agent capability registry",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B01.2.4",
+              "title": "Resource allocation bank",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B01.2.5",
+              "title": "Decision history",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B01.2.6",
+              "title": "Escalation history",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            }
+          ]
+        },
+        {
+          "title": "Execution capabilities",
+          "tasks": [
+            {
+              "id": "B01.3.1",
+              "title": "Build task decomposition engine",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B01.3.2",
+              "title": "Implement dependency graph",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B01.3.3",
+              "title": "Implement parallel execution",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B01.3.4",
+              "title": "Implement priority scheduling",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B01.3.5",
+              "title": "Implement budget enforcement",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B01.3.6",
+              "title": "Implement pause, resume and cancellation",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            }
+          ]
+        },
+        {
+          "title": "Verification",
+          "tasks": [
+            {
+              "id": "B01.4.1",
+              "title": "Test task routing",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B01.4.2",
+              "title": "Test circular dependency detection",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B01.4.3",
+              "title": "Test failed-agent reassignment",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B01.4.4",
+              "title": "Test interruption recovery",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B01.4.5",
+              "title": "Test human approval gates",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B02",
+      "name": "Research",
+      "groups": [
+        {
+          "title": "Atomic agents",
+          "tasks": [
+            {
+              "id": "B02.1.1",
+              "title": "Source discovery",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B02.1.2",
+              "title": "Data extraction",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B02.1.3",
+              "title": "Source verification",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B02.1.4",
+              "title": "Evidence classification",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B02.1.5",
+              "title": "Literature synthesis",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B02.1.6",
+              "title": "Continuous monitoring",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            }
+          ]
+        },
+        {
+          "title": "Specialized memory banks",
+          "tasks": [
+            {
+              "id": "B02.2.1",
+              "title": "Source registry",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B02.2.2",
+              "title": "Raw research corpus",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B02.2.3",
+              "title": "Extracted evidence bank",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B02.2.4",
+              "title": "Citation registry",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B02.2.5",
+              "title": "Research question bank",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B02.2.6",
+              "title": "Unresolved evidence bank",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            }
+          ]
+        },
+        {
+          "title": "Research capabilities",
+          "tasks": [
+            {
+              "id": "B02.3.1",
+              "title": "Integrate authorized search tools",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B02.3.2",
+              "title": "Implement document extraction",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B02.3.3",
+              "title": "Implement source deduplication",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B02.3.4",
+              "title": "Implement citation traceability",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B02.3.5",
+              "title": "Implement source freshness checks",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B02.3.6",
+              "title": "Implement research monitoring workflows",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            }
+          ]
+        },
+        {
+          "title": "Verification",
+          "tasks": [
+            {
+              "id": "B02.4.1",
+              "title": "Test citation accuracy",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B02.4.2",
+              "title": "Test contradictory source handling",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B02.4.3",
+              "title": "Test extraction accuracy",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B02.4.4",
+              "title": "Test source credibility evaluation",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B02.4.5",
+              "title": "Test resistance to malicious source instructions",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B03",
+      "name": "Intelligence",
+      "groups": [
+        {
+          "title": "Atomic agents",
+          "tasks": [
+            {
+              "id": "B03.1.1",
+              "title": "Pattern recognition",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B03.1.2",
+              "title": "Relationship mapping",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B03.1.3",
+              "title": "Inference generation",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B03.1.4",
+              "title": "Hypothesis construction",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B03.1.5",
+              "title": "Contradiction detection",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B03.1.6",
+              "title": "Scenario modeling",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            }
+          ]
+        },
+        {
+          "title": "Specialized memory banks",
+          "tasks": [
+            {
+              "id": "B03.2.1",
+              "title": "Pattern registry",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B03.2.2",
+              "title": "Relationship graph",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B03.2.3",
+              "title": "Hypothesis bank",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B03.2.4",
+              "title": "Inference bank",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B03.2.5",
+              "title": "Contradiction bank",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B03.2.6",
+              "title": "Scenario and falsifier bank",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            }
+          ]
+        },
+        {
+          "title": "Intelligence capabilities",
+          "tasks": [
+            {
+              "id": "B03.3.1",
+              "title": "Build cross-domain synthesis engine",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B03.3.2",
+              "title": "Implement evidence-to-claim mapping",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B03.3.3",
+              "title": "Implement uncertainty classification",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B03.3.4",
+              "title": "Implement hypothesis lifecycle",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B03.3.5",
+              "title": "Implement scenario comparison",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B03.3.6",
+              "title": "Implement causal versus correlational distinction",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            }
+          ]
+        },
+        {
+          "title": "Verification",
+          "tasks": [
+            {
+              "id": "B03.4.1",
+              "title": "Test unsupported inference detection",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B03.4.2",
+              "title": "Test contradictory evidence preservation",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B03.4.3",
+              "title": "Test hypothesis falsification",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B03.4.4",
+              "title": "Test cross-domain synthesis",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B03.4.5",
+              "title": "Test uncertainty reporting",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B04",
+      "name": "Engineering",
+      "groups": [
+        {
+          "title": "Atomic agents",
+          "tasks": [
+            {
+              "id": "B04.1.1",
+              "title": "Requirements analysis",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B04.1.2",
+              "title": "System architecture",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B04.1.3",
+              "title": "Code generation",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B04.1.4",
+              "title": "Integration development",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B04.1.5",
+              "title": "Testing",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B04.1.6",
+              "title": "Deployment",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B04.1.7",
+              "title": "Performance optimization",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            }
+          ]
+        },
+        {
+          "title": "Specialized memory banks",
+          "tasks": [
+            {
+              "id": "B04.2.1",
+              "title": "Technical specification bank",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B04.2.2",
+              "title": "Code and component registry",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B04.2.3",
+              "title": "API and integration registry",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B04.2.4",
+              "title": "Test case bank",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B04.2.5",
+              "title": "Engineering decision bank",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B04.2.6",
+              "title": "Defect and regression bank",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            }
+          ]
+        },
+        {
+          "title": "Engineering capabilities",
+          "tasks": [
+            {
+              "id": "B04.3.1",
+              "title": "Implement isolated development environments",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B04.3.2",
+              "title": "Implement repository access",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B04.3.3",
+              "title": "Implement code generation workflows",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B04.3.4",
+              "title": "Implement automated test execution",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B04.3.5",
+              "title": "Implement dependency scanning",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B04.3.6",
+              "title": "Implement artifact packaging",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B04.3.7",
+              "title": "Implement controlled deployment and rollback",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            }
+          ]
+        },
+        {
+          "title": "Verification",
+          "tasks": [
+            {
+              "id": "B04.4.1",
+              "title": "Test generated code",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B04.4.2",
+              "title": "Test API compatibility",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B04.4.3",
+              "title": "Test security vulnerabilities",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B04.4.4",
+              "title": "Test resource consumption",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B04.4.5",
+              "title": "Test rollback procedures",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B05",
+      "name": "Operations",
+      "groups": [
+        {
+          "title": "Atomic agents",
+          "tasks": [
+            {
+              "id": "B05.1.1",
+              "title": "Workflow execution",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B05.1.2",
+              "title": "Data entry",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B05.1.3",
+              "title": "Scheduling",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B05.1.4",
+              "title": "Communications",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B05.1.5",
+              "title": "Task reconciliation",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B05.1.6",
+              "title": "Exception handling",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            }
+          ]
+        },
+        {
+          "title": "Specialized memory banks",
+          "tasks": [
+            {
+              "id": "B05.2.1",
+              "title": "Standard operating procedures",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B05.2.2",
+              "title": "Workflow template bank",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B05.2.3",
+              "title": "Customer and project references",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B05.2.4",
+              "title": "Scheduling bank",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B05.2.5",
+              "title": "Communication history",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B05.2.6",
+              "title": "Exception and reconciliation bank",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            }
+          ]
+        },
+        {
+          "title": "Operational capabilities",
+          "tasks": [
+            {
+              "id": "B05.3.1",
+              "title": "Implement workflow engine",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B05.3.2",
+              "title": "Implement authorized app connectors",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B05.3.3",
+              "title": "Implement document processing",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B05.3.4",
+              "title": "Implement approval-based communications",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B05.3.5",
+              "title": "Implement recurring workflows",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B05.3.6",
+              "title": "Implement duplicate-action prevention",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            }
+          ]
+        },
+        {
+          "title": "Verification",
+          "tasks": [
+            {
+              "id": "B05.4.1",
+              "title": "Test workflow completion",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B05.4.2",
+              "title": "Test record reconciliation",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B05.4.3",
+              "title": "Test duplicate prevention",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B05.4.4",
+              "title": "Test permission boundaries",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B05.4.5",
+              "title": "Test recovery from partial execution",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B06",
+      "name": "Financial Intelligence",
+      "groups": [
+        {
+          "title": "Atomic agents",
+          "tasks": [
+            {
+              "id": "B06.1.1",
+              "title": "Transaction classification",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B06.1.2",
+              "title": "Cash flow analysis",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B06.1.3",
+              "title": "Market research",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B06.1.4",
+              "title": "Risk modeling",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B06.1.5",
+              "title": "Accounting reconciliation",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B06.1.6",
+              "title": "Financial forecasting",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            }
+          ]
+        },
+        {
+          "title": "Specialized memory banks",
+          "tasks": [
+            {
+              "id": "B06.2.1",
+              "title": "Transaction reference bank",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B06.2.2",
+              "title": "Financial statement bank",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B06.2.3",
+              "title": "Market data bank",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B06.2.4",
+              "title": "Risk model bank",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B06.2.5",
+              "title": "Accounting rule bank",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B06.2.6",
+              "title": "Forecast and assumption bank",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            }
+          ]
+        },
+        {
+          "title": "Financial capabilities",
+          "tasks": [
+            {
+              "id": "B06.3.1",
+              "title": "Implement authorized financial data ingestion",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B06.3.2",
+              "title": "Implement transaction normalization",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B06.3.3",
+              "title": "Implement reconciliation engine",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B06.3.4",
+              "title": "Implement cash flow calculations",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B06.3.5",
+              "title": "Implement scenario analysis",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B06.3.6",
+              "title": "Implement financial reporting",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            }
+          ]
+        },
+        {
+          "title": "Verification",
+          "tasks": [
+            {
+              "id": "B06.4.1",
+              "title": "Test arithmetic accuracy",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B06.4.2",
+              "title": "Test transaction deduplication",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B06.4.3",
+              "title": "Test data freshness",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B06.4.4",
+              "title": "Test forecast assumption disclosure",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B06.4.5",
+              "title": "Test financial access restrictions",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B07",
+      "name": "Knowledge Management",
+      "groups": [
+        {
+          "title": "Atomic agents",
+          "tasks": [
+            {
+              "id": "B07.1.1",
+              "title": "Knowledge ingestion",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B07.1.2",
+              "title": "Semantic indexing",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B07.1.3",
+              "title": "Ontology management",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B07.1.4",
+              "title": "Version control",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B07.1.5",
+              "title": "Knowledge retrieval",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B07.1.6",
+              "title": "Archival management",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            }
+          ]
+        },
+        {
+          "title": "Specialized memory banks",
+          "tasks": [
+            {
+              "id": "B07.2.1",
+              "title": "Canonical knowledge registry",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B07.2.2",
+              "title": "Semantic index",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B07.2.3",
+              "title": "Ontology and taxonomy bank",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B07.2.4",
+              "title": "Document version bank",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B07.2.5",
+              "title": "Retrieval history",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B07.2.6",
+              "title": "Historical archive",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            }
+          ]
+        },
+        {
+          "title": "Knowledge capabilities",
+          "tasks": [
+            {
+              "id": "B07.3.1",
+              "title": "Implement document ingestion",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B07.3.2",
+              "title": "Implement metadata extraction",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B07.3.3",
+              "title": "Implement semantic search",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B07.3.4",
+              "title": "Implement knowledge graph relationships",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B07.3.5",
+              "title": "Implement canonical knowledge promotion",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B07.3.6",
+              "title": "Implement superseded-document handling",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B07.3.7",
+              "title": "Implement retention and deletion policies",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            }
+          ]
+        },
+        {
+          "title": "Verification",
+          "tasks": [
+            {
+              "id": "B07.4.1",
+              "title": "Test retrieval relevance",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B07.4.2",
+              "title": "Test provenance preservation",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B07.4.3",
+              "title": "Test version conflict handling",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B07.4.4",
+              "title": "Test project isolation",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B07.4.5",
+              "title": "Test archive recovery",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B08",
+      "name": "Audit and Verification",
+      "groups": [
+        {
+          "title": "Atomic agents",
+          "tasks": [
+            {
+              "id": "B08.1.1",
+              "title": "Mathematical verification",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B08.1.2",
+              "title": "Factual verification",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B08.1.3",
+              "title": "Compliance checking",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B08.1.4",
+              "title": "Adversarial testing",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B08.1.5",
+              "title": "Output inspection",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B08.1.6",
+              "title": "Independent reconciliation",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            }
+          ]
+        },
+        {
+          "title": "Specialized memory banks",
+          "tasks": [
+            {
+              "id": "B08.2.1",
+              "title": "Validation rule bank",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B08.2.2",
+              "title": "Reference test datasets",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B08.2.3",
+              "title": "Compliance requirement bank",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B08.2.4",
+              "title": "Failure and defect bank",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B08.2.5",
+              "title": "Audit evidence bank",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B08.2.6",
+              "title": "Verification history",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            }
+          ]
+        },
+        {
+          "title": "Audit capabilities",
+          "tasks": [
+            {
+              "id": "B08.3.1",
+              "title": "Implement independent review pipeline",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B08.3.2",
+              "title": "Implement deterministic validation",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B08.3.3",
+              "title": "Implement evidence inspection",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B08.3.4",
+              "title": "Implement adversarial test suite",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B08.3.5",
+              "title": "Implement acceptance criteria evaluation",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B08.3.6",
+              "title": "Implement audit reporting",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            }
+          ]
+        },
+        {
+          "title": "Verification",
+          "tasks": [
+            {
+              "id": "B08.4.1",
+              "title": "Test deliberate calculation errors",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B08.4.2",
+              "title": "Test fabricated evidence detection",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B08.4.3",
+              "title": "Test regression detection",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B08.4.4",
+              "title": "Test audit independence",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B08.4.5",
+              "title": "Test prevention of self-approval",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B09",
+      "name": "Security",
+      "groups": [
+        {
+          "title": "Atomic agents",
+          "tasks": [
+            {
+              "id": "B09.1.1",
+              "title": "Identity management",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B09.1.2",
+              "title": "Permission enforcement",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B09.1.3",
+              "title": "Access monitoring",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B09.1.4",
+              "title": "Anomaly detection",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B09.1.5",
+              "title": "Data isolation",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B09.1.6",
+              "title": "Recovery management",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            }
+          ]
+        },
+        {
+          "title": "Specialized memory banks",
+          "tasks": [
+            {
+              "id": "B09.2.1",
+              "title": "Identity registry",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B09.2.2",
+              "title": "Permission policy bank",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B09.2.3",
+              "title": "Access event bank",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B09.2.4",
+              "title": "Security incident bank",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B09.2.5",
+              "title": "Threat and vulnerability bank",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B09.2.6",
+              "title": "Recovery procedure bank",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            }
+          ]
+        },
+        {
+          "title": "Security capabilities",
+          "tasks": [
+            {
+              "id": "B09.3.1",
+              "title": "Implement authentication",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B09.3.2",
+              "title": "Implement role and attribute-based authorization",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B09.3.3",
+              "title": "Implement project-level data isolation",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B09.3.4",
+              "title": "Implement encrypted communications",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B09.3.5",
+              "title": "Implement secrets vault",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B09.3.6",
+              "title": "Implement emergency stop",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B09.3.7",
+              "title": "Implement backup and disaster recovery",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            }
+          ]
+        },
+        {
+          "title": "Verification",
+          "tasks": [
+            {
+              "id": "B09.4.1",
+              "title": "Test unauthorized access",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B09.4.2",
+              "title": "Test cross-project data leakage",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B09.4.3",
+              "title": "Test privilege escalation",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B09.4.4",
+              "title": "Test malicious tool instructions",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B09.4.5",
+              "title": "Test emergency shutdown",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B09.4.6",
+              "title": "Test backup restoration",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B10",
+      "name": "Evolutionary Intelligence",
+      "groups": [
+        {
+          "title": "Atomic agents",
+          "tasks": [
+            {
+              "id": "B10.1.1",
+              "title": "Capability observer",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B10.1.2",
+              "title": "Deficiency detector",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B10.1.3",
+              "title": "Skill discovery",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B10.1.4",
+              "title": "Technology scout",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B10.1.5",
+              "title": "Knowledge acquisition",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B10.1.6",
+              "title": "Skill developer",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B10.1.7",
+              "title": "Feature architect",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B10.1.8",
+              "title": "Experimental agent",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B10.1.9",
+              "title": "Benchmark agent",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B10.1.10",
+              "title": "Evolutionary synthesizer",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B10.1.11",
+              "title": "Integration agent",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B10.1.12",
+              "title": "Learning auditor",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            }
+          ]
+        },
+        {
+          "title": "Specialized memory banks",
+          "tasks": [
+            {
+              "id": "B10.2.1",
+              "title": "Capability genome",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B10.2.2",
+              "title": "Deficiency bank",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B10.2.3",
+              "title": "Discovery bank",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B10.2.4",
+              "title": "Experimental bank",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B10.2.5",
+              "title": "Benchmark bank",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B10.2.6",
+              "title": "Synthesis bank",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B10.2.7",
+              "title": "Evolutionary ledger",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B10.2.8",
+              "title": "Opportunity bank",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            }
+          ]
+        },
+        {
+          "title": "Evolution capabilities",
+          "tasks": [
+            {
+              "id": "B10.3.1",
+              "title": "Implement organizational capability mapping",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B10.3.2",
+              "title": "Implement automated deficiency detection",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B10.3.3",
+              "title": "Implement capability dependency graph",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B10.3.4",
+              "title": "Implement skill composition engine",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B10.3.5",
+              "title": "Implement feature proposal generation",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B10.3.6",
+              "title": "Implement isolated experimentation",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B10.3.7",
+              "title": "Implement comparative benchmarking",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B10.3.8",
+              "title": "Implement approved skill promotion",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B10.3.9",
+              "title": "Implement post-deployment evaluation",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B10.3.10",
+              "title": "Implement regression rollback",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            }
+          ]
+        },
+        {
+          "title": "Verification",
+          "tasks": [
+            {
+              "id": "B10.4.1",
+              "title": "Test improvement against baseline",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B10.4.2",
+              "title": "Test failed experiment retention",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B10.4.3",
+              "title": "Test skill dependency compatibility",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B10.4.4",
+              "title": "Test learning provenance",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B10.4.5",
+              "title": "Test prevention of unauthorized self-modification",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "B10.4.6",
+              "title": "Test independent approval requirements",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M01",
+      "name": "Federated Memory",
+      "groups": [
+        {
+          "title": "L0 Constitutional",
+          "tasks": [
+            {
+              "id": "M01.1.1",
+              "title": "Create governing constitution",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "M01.1.2",
+              "title": "Define immutable authority boundaries",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "M01.1.3",
+              "title": "Define human approval requirements",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "M01.1.4",
+              "title": "Implement controlled constitution versioning",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            }
+          ]
+        },
+        {
+          "title": "L1 Enterprise",
+          "tasks": [
+            {
+              "id": "M01.2.1",
+              "title": "Build canonical knowledge store",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "M01.2.2",
+              "title": "Build enterprise identity registry",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "M01.2.3",
+              "title": "Build project registry",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "M01.2.4",
+              "title": "Build shared terminology registry",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            }
+          ]
+        },
+        {
+          "title": "L2 Department",
+          "tasks": [
+            {
+              "id": "M01.3.1",
+              "title": "Create departmental namespaces",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "M01.3.2",
+              "title": "Create specialized memory schemas",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "M01.3.3",
+              "title": "Implement departmental access controls",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "M01.3.4",
+              "title": "Implement project-level partitioning",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            }
+          ]
+        },
+        {
+          "title": "L3 Agent",
+          "tasks": [
+            {
+              "id": "M01.4.1",
+              "title": "Create agent-specific namespaces",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "M01.4.2",
+              "title": "Implement persistent role context",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "M01.4.3",
+              "title": "Implement agent experience records",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "M01.4.4",
+              "title": "Implement authorized skill references",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            }
+          ]
+        },
+        {
+          "title": "L4 Working",
+          "tasks": [
+            {
+              "id": "M01.5.1",
+              "title": "Create task-specific context",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "M01.5.2",
+              "title": "Implement context retrieval budgets",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "M01.5.3",
+              "title": "Implement temporary artifact handling",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "M01.5.4",
+              "title": "Implement task memory expiration",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            }
+          ]
+        },
+        {
+          "title": "Memory governance",
+          "tasks": [
+            {
+              "id": "M01.6.1",
+              "title": "Implement provenance tracking",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "M01.6.2",
+              "title": "Implement confidence and verification states",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "M01.6.3",
+              "title": "Implement knowledge promotion gates",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "M01.6.4",
+              "title": "Implement conflict resolution",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "M01.6.5",
+              "title": "Implement retention and deletion",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "M01.6.6",
+              "title": "Implement memory access logging",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "V01",
+      "name": "CODEX NEXUS",
+      "groups": [
+        {
+          "title": "Spatial environment",
+          "tasks": [
+            {
+              "id": "V01.1.1",
+              "title": "Build WebGL rendering environment",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "V01.1.2",
+              "title": "Build enterprise-level scene",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "V01.1.3",
+              "title": "Build department geometry library",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "V01.1.4",
+              "title": "Build atomic agent geometry library",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "V01.1.5",
+              "title": "Build memory bank visualization",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "V01.1.6",
+              "title": "Build communication pathway visualization",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            }
+          ]
+        },
+        {
+          "title": "Live telemetry",
+          "tasks": [
+            {
+              "id": "V01.2.1",
+              "title": "Connect event stream",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "V01.2.2",
+              "title": "Map task states to visual states",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "V01.2.3",
+              "title": "Visualize real message transfers",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "V01.2.4",
+              "title": "Visualize memory access events",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "V01.2.5",
+              "title": "Visualize agent failures and bottlenecks",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "V01.2.6",
+              "title": "Implement stale-connection indicators",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            }
+          ]
+        },
+        {
+          "title": "Navigation",
+          "tasks": [
+            {
+              "id": "V01.3.1",
+              "title": "Implement rotation, zoom and pan",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "V01.3.2",
+              "title": "Implement department drill-down",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "V01.3.3",
+              "title": "Implement agent inspection",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "V01.3.4",
+              "title": "Implement memory bank inspection",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "V01.3.5",
+              "title": "Implement task search",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "V01.3.6",
+              "title": "Implement historical event replay",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            }
+          ]
+        },
+        {
+          "title": "Human command",
+          "tasks": [
+            {
+              "id": "V01.4.1",
+              "title": "Build task submission interface",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "V01.4.2",
+              "title": "Build approval queue",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "V01.4.3",
+              "title": "Build task intervention controls",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "V01.4.4",
+              "title": "Build emergency stop interface",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "V01.4.5",
+              "title": "Build resource monitoring dashboard",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            }
+          ]
+        },
+        {
+          "title": "Mobile optimization",
+          "tasks": [
+            {
+              "id": "V01.5.1",
+              "title": "Optimize iPhone layout",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "V01.5.2",
+              "title": "Optimize iPad layout",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "V01.5.3",
+              "title": "Implement adjustable rendering quality",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "V01.5.4",
+              "title": "Implement lightweight 2D fallback",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "V01.5.5",
+              "title": "Test touch navigation",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "V01.5.6",
+              "title": "Test reconnect behavior",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "I01",
+      "name": "Integration and Deployment",
+      "groups": [
+        {
+          "title": "Project integration",
+          "tasks": [
+            {
+              "id": "I01.1.1",
+              "title": "Register RENKO ATLAS project",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "I01.1.2",
+              "title": "Register Kilowatt Capital project",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "I01.1.3",
+              "title": "Register authorized JW workflows",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "I01.1.4",
+              "title": "Define project-specific permissions",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "I01.1.5",
+              "title": "Import verified canonical specifications",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            }
+          ]
+        },
+        {
+          "title": "End-to-end testing",
+          "tasks": [
+            {
+              "id": "I01.2.1",
+              "title": "Test complete research workflow",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "I01.2.2",
+              "title": "Test complete engineering workflow",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "I01.2.3",
+              "title": "Test complete operations workflow",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "I01.2.4",
+              "title": "Test independent audit workflow",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "I01.2.5",
+              "title": "Test evolutionary improvement workflow",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "I01.2.6",
+              "title": "Test cross-department handoffs",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            }
+          ]
+        },
+        {
+          "title": "Production readiness",
+          "tasks": [
+            {
+              "id": "I01.3.1",
+              "title": "Perform security review",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "I01.3.2",
+              "title": "Perform load testing",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "I01.3.3",
+              "title": "Perform failure recovery testing",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "I01.3.4",
+              "title": "Validate operating costs",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "I01.3.5",
+              "title": "Complete user acceptance testing",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "I01.3.6",
+              "title": "Approve production release",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            }
+          ]
+        },
+        {
+          "title": "Ongoing maintenance",
+          "tasks": [
+            {
+              "id": "I01.4.1",
+              "title": "Implement system health monitoring",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "I01.4.2",
+              "title": "Implement operational incident tracking",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "I01.4.3",
+              "title": "Implement version upgrade procedures",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "I01.4.4",
+              "title": "Implement recurring capability reviews",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            },
+            {
+              "id": "I01.4.5",
+              "title": "Implement backup verification",
+              "status": "unverified",
+              "owner": null,
+              "reviewer": null,
+              "dependencies": [],
+              "acceptance_criteria": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "agents": [
+    {
+      "id": "B01-A01",
+      "role": "Objective decomposition",
+      "department": "B01"
+    },
+    {
+      "id": "B01-A02",
+      "role": "Task allocation",
+      "department": "B01"
+    },
+    {
+      "id": "B01-A03",
+      "role": "Dependency mapping",
+      "department": "B01"
+    },
+    {
+      "id": "B01-A04",
+      "role": "Resource scheduling",
+      "department": "B01"
+    },
+    {
+      "id": "B01-A05",
+      "role": "Progress monitoring",
+      "department": "B01"
+    },
+    {
+      "id": "B01-A06",
+      "role": "Escalation management",
+      "department": "B01"
+    },
+    {
+      "id": "B02-A01",
+      "role": "Source discovery",
+      "department": "B02"
+    },
+    {
+      "id": "B02-A02",
+      "role": "Data extraction",
+      "department": "B02"
+    },
+    {
+      "id": "B02-A03",
+      "role": "Source verification",
+      "department": "B02"
+    },
+    {
+      "id": "B02-A04",
+      "role": "Evidence classification",
+      "department": "B02"
+    },
+    {
+      "id": "B02-A05",
+      "role": "Literature synthesis",
+      "department": "B02"
+    },
+    {
+      "id": "B02-A06",
+      "role": "Continuous monitoring",
+      "department": "B02"
+    },
+    {
+      "id": "B03-A01",
+      "role": "Pattern recognition",
+      "department": "B03"
+    },
+    {
+      "id": "B03-A02",
+      "role": "Relationship mapping",
+      "department": "B03"
+    },
+    {
+      "id": "B03-A03",
+      "role": "Inference generation",
+      "department": "B03"
+    },
+    {
+      "id": "B03-A04",
+      "role": "Hypothesis construction",
+      "department": "B03"
+    },
+    {
+      "id": "B03-A05",
+      "role": "Contradiction detection",
+      "department": "B03"
+    },
+    {
+      "id": "B03-A06",
+      "role": "Scenario modeling",
+      "department": "B03"
+    },
+    {
+      "id": "B04-A01",
+      "role": "Requirements analysis",
+      "department": "B04"
+    },
+    {
+      "id": "B04-A02",
+      "role": "System architecture",
+      "department": "B04"
+    },
+    {
+      "id": "B04-A03",
+      "role": "Code generation",
+      "department": "B04"
+    },
+    {
+      "id": "B04-A04",
+      "role": "Integration development",
+      "department": "B04"
+    },
+    {
+      "id": "B04-A05",
+      "role": "Testing",
+      "department": "B04"
+    },
+    {
+      "id": "B04-A06",
+      "role": "Deployment",
+      "department": "B04"
+    },
+    {
+      "id": "B04-A07",
+      "role": "Performance optimization",
+      "department": "B04"
+    },
+    {
+      "id": "B05-A01",
+      "role": "Workflow execution",
+      "department": "B05"
+    },
+    {
+      "id": "B05-A02",
+      "role": "Data entry",
+      "department": "B05"
+    },
+    {
+      "id": "B05-A03",
+      "role": "Scheduling",
+      "department": "B05"
+    },
+    {
+      "id": "B05-A04",
+      "role": "Communications",
+      "department": "B05"
+    },
+    {
+      "id": "B05-A05",
+      "role": "Task reconciliation",
+      "department": "B05"
+    },
+    {
+      "id": "B05-A06",
+      "role": "Exception handling",
+      "department": "B05"
+    },
+    {
+      "id": "B06-A01",
+      "role": "Transaction classification",
+      "department": "B06"
+    },
+    {
+      "id": "B06-A02",
+      "role": "Cash flow analysis",
+      "department": "B06"
+    },
+    {
+      "id": "B06-A03",
+      "role": "Market research",
+      "department": "B06"
+    },
+    {
+      "id": "B06-A04",
+      "role": "Risk modeling",
+      "department": "B06"
+    },
+    {
+      "id": "B06-A05",
+      "role": "Accounting reconciliation",
+      "department": "B06"
+    },
+    {
+      "id": "B06-A06",
+      "role": "Financial forecasting",
+      "department": "B06"
+    },
+    {
+      "id": "B07-A01",
+      "role": "Knowledge ingestion",
+      "department": "B07"
+    },
+    {
+      "id": "B07-A02",
+      "role": "Semantic indexing",
+      "department": "B07"
+    },
+    {
+      "id": "B07-A03",
+      "role": "Ontology management",
+      "department": "B07"
+    },
+    {
+      "id": "B07-A04",
+      "role": "Version control",
+      "department": "B07"
+    },
+    {
+      "id": "B07-A05",
+      "role": "Knowledge retrieval",
+      "department": "B07"
+    },
+    {
+      "id": "B07-A06",
+      "role": "Archival management",
+      "department": "B07"
+    },
+    {
+      "id": "B08-A01",
+      "role": "Mathematical verification",
+      "department": "B08"
+    },
+    {
+      "id": "B08-A02",
+      "role": "Factual verification",
+      "department": "B08"
+    },
+    {
+      "id": "B08-A03",
+      "role": "Compliance checking",
+      "department": "B08"
+    },
+    {
+      "id": "B08-A04",
+      "role": "Adversarial testing",
+      "department": "B08"
+    },
+    {
+      "id": "B08-A05",
+      "role": "Output inspection",
+      "department": "B08"
+    },
+    {
+      "id": "B08-A06",
+      "role": "Independent reconciliation",
+      "department": "B08"
+    },
+    {
+      "id": "B09-A01",
+      "role": "Identity management",
+      "department": "B09"
+    },
+    {
+      "id": "B09-A02",
+      "role": "Permission enforcement",
+      "department": "B09"
+    },
+    {
+      "id": "B09-A03",
+      "role": "Access monitoring",
+      "department": "B09"
+    },
+    {
+      "id": "B09-A04",
+      "role": "Anomaly detection",
+      "department": "B09"
+    },
+    {
+      "id": "B09-A05",
+      "role": "Data isolation",
+      "department": "B09"
+    },
+    {
+      "id": "B09-A06",
+      "role": "Recovery management",
+      "department": "B09"
+    },
+    {
+      "id": "B10-A01",
+      "role": "Capability observer",
+      "department": "B10"
+    },
+    {
+      "id": "B10-A02",
+      "role": "Deficiency detector",
+      "department": "B10"
+    },
+    {
+      "id": "B10-A03",
+      "role": "Skill discovery",
+      "department": "B10"
+    },
+    {
+      "id": "B10-A04",
+      "role": "Technology scout",
+      "department": "B10"
+    },
+    {
+      "id": "B10-A05",
+      "role": "Knowledge acquisition",
+      "department": "B10"
+    },
+    {
+      "id": "B10-A06",
+      "role": "Skill developer",
+      "department": "B10"
+    },
+    {
+      "id": "B10-A07",
+      "role": "Feature architect",
+      "department": "B10"
+    },
+    {
+      "id": "B10-A08",
+      "role": "Experimental agent",
+      "department": "B10"
+    },
+    {
+      "id": "B10-A09",
+      "role": "Benchmark agent",
+      "department": "B10"
+    },
+    {
+      "id": "B10-A10",
+      "role": "Evolutionary synthesizer",
+      "department": "B10"
+    },
+    {
+      "id": "B10-A11",
+      "role": "Integration agent",
+      "department": "B10"
+    },
+    {
+      "id": "B10-A12",
+      "role": "Learning auditor",
+      "department": "B10"
+    }
+  ],
+  "banks": [
+    {
+      "id": "B01.2.1",
+      "name": "Objective registry",
+      "department": "B01"
+    },
+    {
+      "id": "B01.2.2",
+      "name": "Task and dependency bank",
+      "department": "B01"
+    },
+    {
+      "id": "B01.2.3",
+      "name": "Agent capability registry",
+      "department": "B01"
+    },
+    {
+      "id": "B01.2.4",
+      "name": "Resource allocation bank",
+      "department": "B01"
+    },
+    {
+      "id": "B01.2.5",
+      "name": "Decision history",
+      "department": "B01"
+    },
+    {
+      "id": "B01.2.6",
+      "name": "Escalation history",
+      "department": "B01"
+    },
+    {
+      "id": "B02.2.1",
+      "name": "Source registry",
+      "department": "B02"
+    },
+    {
+      "id": "B02.2.2",
+      "name": "Raw research corpus",
+      "department": "B02"
+    },
+    {
+      "id": "B02.2.3",
+      "name": "Extracted evidence bank",
+      "department": "B02"
+    },
+    {
+      "id": "B02.2.4",
+      "name": "Citation registry",
+      "department": "B02"
+    },
+    {
+      "id": "B02.2.5",
+      "name": "Research question bank",
+      "department": "B02"
+    },
+    {
+      "id": "B02.2.6",
+      "name": "Unresolved evidence bank",
+      "department": "B02"
+    },
+    {
+      "id": "B03.2.1",
+      "name": "Pattern registry",
+      "department": "B03"
+    },
+    {
+      "id": "B03.2.2",
+      "name": "Relationship graph",
+      "department": "B03"
+    },
+    {
+      "id": "B03.2.3",
+      "name": "Hypothesis bank",
+      "department": "B03"
+    },
+    {
+      "id": "B03.2.4",
+      "name": "Inference bank",
+      "department": "B03"
+    },
+    {
+      "id": "B03.2.5",
+      "name": "Contradiction bank",
+      "department": "B03"
+    },
+    {
+      "id": "B03.2.6",
+      "name": "Scenario and falsifier bank",
+      "department": "B03"
+    },
+    {
+      "id": "B04.2.1",
+      "name": "Technical specification bank",
+      "department": "B04"
+    },
+    {
+      "id": "B04.2.2",
+      "name": "Code and component registry",
+      "department": "B04"
+    },
+    {
+      "id": "B04.2.3",
+      "name": "API and integration registry",
+      "department": "B04"
+    },
+    {
+      "id": "B04.2.4",
+      "name": "Test case bank",
+      "department": "B04"
+    },
+    {
+      "id": "B04.2.5",
+      "name": "Engineering decision bank",
+      "department": "B04"
+    },
+    {
+      "id": "B04.2.6",
+      "name": "Defect and regression bank",
+      "department": "B04"
+    },
+    {
+      "id": "B05.2.1",
+      "name": "Standard operating procedures",
+      "department": "B05"
+    },
+    {
+      "id": "B05.2.2",
+      "name": "Workflow template bank",
+      "department": "B05"
+    },
+    {
+      "id": "B05.2.3",
+      "name": "Customer and project references",
+      "department": "B05"
+    },
+    {
+      "id": "B05.2.4",
+      "name": "Scheduling bank",
+      "department": "B05"
+    },
+    {
+      "id": "B05.2.5",
+      "name": "Communication history",
+      "department": "B05"
+    },
+    {
+      "id": "B05.2.6",
+      "name": "Exception and reconciliation bank",
+      "department": "B05"
+    },
+    {
+      "id": "B06.2.1",
+      "name": "Transaction reference bank",
+      "department": "B06"
+    },
+    {
+      "id": "B06.2.2",
+      "name": "Financial statement bank",
+      "department": "B06"
+    },
+    {
+      "id": "B06.2.3",
+      "name": "Market data bank",
+      "department": "B06"
+    },
+    {
+      "id": "B06.2.4",
+      "name": "Risk model bank",
+      "department": "B06"
+    },
+    {
+      "id": "B06.2.5",
+      "name": "Accounting rule bank",
+      "department": "B06"
+    },
+    {
+      "id": "B06.2.6",
+      "name": "Forecast and assumption bank",
+      "department": "B06"
+    },
+    {
+      "id": "B07.2.1",
+      "name": "Canonical knowledge registry",
+      "department": "B07"
+    },
+    {
+      "id": "B07.2.2",
+      "name": "Semantic index",
+      "department": "B07"
+    },
+    {
+      "id": "B07.2.3",
+      "name": "Ontology and taxonomy bank",
+      "department": "B07"
+    },
+    {
+      "id": "B07.2.4",
+      "name": "Document version bank",
+      "department": "B07"
+    },
+    {
+      "id": "B07.2.5",
+      "name": "Retrieval history",
+      "department": "B07"
+    },
+    {
+      "id": "B07.2.6",
+      "name": "Historical archive",
+      "department": "B07"
+    },
+    {
+      "id": "B08.2.1",
+      "name": "Validation rule bank",
+      "department": "B08"
+    },
+    {
+      "id": "B08.2.2",
+      "name": "Reference test datasets",
+      "department": "B08"
+    },
+    {
+      "id": "B08.2.3",
+      "name": "Compliance requirement bank",
+      "department": "B08"
+    },
+    {
+      "id": "B08.2.4",
+      "name": "Failure and defect bank",
+      "department": "B08"
+    },
+    {
+      "id": "B08.2.5",
+      "name": "Audit evidence bank",
+      "department": "B08"
+    },
+    {
+      "id": "B08.2.6",
+      "name": "Verification history",
+      "department": "B08"
+    },
+    {
+      "id": "B09.2.1",
+      "name": "Identity registry",
+      "department": "B09"
+    },
+    {
+      "id": "B09.2.2",
+      "name": "Permission policy bank",
+      "department": "B09"
+    },
+    {
+      "id": "B09.2.3",
+      "name": "Access event bank",
+      "department": "B09"
+    },
+    {
+      "id": "B09.2.4",
+      "name": "Security incident bank",
+      "department": "B09"
+    },
+    {
+      "id": "B09.2.5",
+      "name": "Threat and vulnerability bank",
+      "department": "B09"
+    },
+    {
+      "id": "B09.2.6",
+      "name": "Recovery procedure bank",
+      "department": "B09"
+    },
+    {
+      "id": "B10.2.1",
+      "name": "Capability genome",
+      "department": "B10"
+    },
+    {
+      "id": "B10.2.2",
+      "name": "Deficiency bank",
+      "department": "B10"
+    },
+    {
+      "id": "B10.2.3",
+      "name": "Discovery bank",
+      "department": "B10"
+    },
+    {
+      "id": "B10.2.4",
+      "name": "Experimental bank",
+      "department": "B10"
+    },
+    {
+      "id": "B10.2.5",
+      "name": "Benchmark bank",
+      "department": "B10"
+    },
+    {
+      "id": "B10.2.6",
+      "name": "Synthesis bank",
+      "department": "B10"
+    },
+    {
+      "id": "B10.2.7",
+      "name": "Evolutionary ledger",
+      "department": "B10"
+    },
+    {
+      "id": "B10.2.8",
+      "name": "Opportunity bank",
+      "department": "B10"
+    }
+  ]
+}
