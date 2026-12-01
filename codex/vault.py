@@ -1,5 +1,6 @@
 """Server-enforced namespace access; operator is trusted, agents have no direct API credentials."""
 import sqlite3, uuid, json, datetime
+from cognitive import rank
 from pathlib import Path
 DB=Path(__file__).with_name('vault.sqlite3')
 PROJECTS={'RENKO-ATLAS','KILOWATT','JW','CODEX'}
@@ -59,7 +60,7 @@ def retrieve(a,p,query=''):
  if a not in AGENTS or p not in PROJECTS:raise ValueError('Invalid scope')
  with conn() as c:
   rows=c.execute("SELECT * FROM records WHERE project=? AND status='approved' AND ((level='L3' AND namespace=?) OR (level='L2' AND namespace IN (SELECT namespace FROM grants WHERE agent=? AND project=?)) OR level IN ('L0','L1')) ORDER BY created DESC LIMIT 200",(p,a,a,p)).fetchall()
-  terms=set(query.lower().split());rows=sorted(rows,key=lambda r:len(terms & set((r['title']+' '+r['content']).lower().split())),reverse=True)[:5]
+  rows=rank(rows,query)
   for r in rows:event(c,'memory.read',a,r['id'])
   return [{'id':r['id'],'title':r['title'],'content':r['content'][:3000],'source':r['source'],'version':r['version']} for r in rows]
 def snapshot(projects=None):
