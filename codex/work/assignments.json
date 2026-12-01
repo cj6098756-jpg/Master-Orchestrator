@@ -1,0 +1,516 @@
+{
+  "baseline": "2.3",
+  "policy": "This file assigns package owners and reviewers. It does not change codex/baseline/backlog.json. Original 350 task IDs, 67 agent IDs, and 62 bank IDs stay immutable. New work uses H, CM, LAB, ECO, GEN, DIST, SOV, and REL IDs. Status unverified means no independent test log is accepted yet. Code existence is not verification.",
+  "executor": "sequential",
+  "environment_id": "6b15464c-ed4c-11f1-a83f-1254d1a6b4db",
+  "packages": [
+    {
+      "id": "F00",
+      "parent": "backlog",
+      "name": "Foundational Infrastructure",
+      "owner": "B04",
+      "reviewer": "B09",
+      "status": "unverified",
+      "priority": "baseline",
+      "dependencies": [],
+      "acceptance_criteria": "Department package remains tracked by its original task IDs. Status stays unverified until an independent test log exists.",
+      "task_status_policy": "Do not edit codex/baseline/backlog.json. All 350 task statuses stay unverified."
+    },
+    {
+      "id": "B01",
+      "parent": "backlog",
+      "name": "Master Orchestrator",
+      "owner": "B01",
+      "reviewer": "B08",
+      "status": "unverified",
+      "priority": "baseline",
+      "dependencies": [],
+      "acceptance_criteria": "Department package remains tracked by its original task IDs. Status stays unverified until an independent test log exists.",
+      "task_status_policy": "Do not edit codex/baseline/backlog.json. All 350 task statuses stay unverified."
+    },
+    {
+      "id": "B02",
+      "parent": "backlog",
+      "name": "Research",
+      "owner": "B02",
+      "reviewer": "B08",
+      "status": "unverified",
+      "priority": "baseline",
+      "dependencies": [],
+      "acceptance_criteria": "Department package remains tracked by its original task IDs. Status stays unverified until an independent test log exists.",
+      "task_status_policy": "Do not edit codex/baseline/backlog.json. All 350 task statuses stay unverified."
+    },
+    {
+      "id": "B03",
+      "parent": "backlog",
+      "name": "Intelligence",
+      "owner": "B03",
+      "reviewer": "B08",
+      "status": "unverified",
+      "priority": "baseline",
+      "dependencies": [],
+      "acceptance_criteria": "Department package remains tracked by its original task IDs. Status stays unverified until an independent test log exists.",
+      "task_status_policy": "Do not edit codex/baseline/backlog.json. All 350 task statuses stay unverified."
+    },
+    {
+      "id": "B04",
+      "parent": "backlog",
+      "name": "Engineering",
+      "owner": "B04",
+      "reviewer": "B09",
+      "status": "unverified",
+      "priority": "baseline",
+      "dependencies": [],
+      "acceptance_criteria": "Department package remains tracked by its original task IDs. Status stays unverified until an independent test log exists.",
+      "task_status_policy": "Do not edit codex/baseline/backlog.json. All 350 task statuses stay unverified."
+    },
+    {
+      "id": "B05",
+      "parent": "backlog",
+      "name": "Operations",
+      "owner": "B05",
+      "reviewer": "B08",
+      "status": "unverified",
+      "priority": "baseline",
+      "dependencies": [],
+      "acceptance_criteria": "Department package remains tracked by its original task IDs. Status stays unverified until an independent test log exists.",
+      "task_status_policy": "Do not edit codex/baseline/backlog.json. All 350 task statuses stay unverified."
+    },
+    {
+      "id": "B06",
+      "parent": "backlog",
+      "name": "Financial Intelligence",
+      "owner": "B06",
+      "reviewer": "B09",
+      "status": "unverified",
+      "priority": "baseline",
+      "dependencies": [],
+      "acceptance_criteria": "Department package remains tracked by its original task IDs. Status stays unverified until an independent test log exists.",
+      "task_status_policy": "Do not edit codex/baseline/backlog.json. All 350 task statuses stay unverified."
+    },
+    {
+      "id": "B07",
+      "parent": "backlog",
+      "name": "Knowledge Management",
+      "owner": "B07",
+      "reviewer": "B09",
+      "status": "unverified",
+      "priority": "baseline",
+      "dependencies": [],
+      "acceptance_criteria": "Department package remains tracked by its original task IDs. Status stays unverified until an independent test log exists.",
+      "task_status_policy": "Do not edit codex/baseline/backlog.json. All 350 task statuses stay unverified."
+    },
+    {
+      "id": "B08",
+      "parent": "backlog",
+      "name": "Audit and Verification",
+      "owner": "B08",
+      "reviewer": "B09",
+      "status": "unverified",
+      "priority": "baseline",
+      "dependencies": [],
+      "acceptance_criteria": "Department package remains tracked by its original task IDs. Status stays unverified until an independent test log exists.",
+      "task_status_policy": "Do not edit codex/baseline/backlog.json. All 350 task statuses stay unverified."
+    },
+    {
+      "id": "B09",
+      "parent": "backlog",
+      "name": "Security",
+      "owner": "B09",
+      "reviewer": "B08",
+      "status": "unverified",
+      "priority": "baseline",
+      "dependencies": [],
+      "acceptance_criteria": "Department package remains tracked by its original task IDs. Status stays unverified until an independent test log exists.",
+      "task_status_policy": "Do not edit codex/baseline/backlog.json. All 350 task statuses stay unverified."
+    },
+    {
+      "id": "B10",
+      "parent": "backlog",
+      "name": "Evolutionary Intelligence",
+      "owner": "B10",
+      "reviewer": "B08",
+      "status": "unverified",
+      "priority": "baseline",
+      "dependencies": [],
+      "acceptance_criteria": "Department package remains tracked by its original task IDs. Status stays unverified until an independent test log exists.",
+      "task_status_policy": "Do not edit codex/baseline/backlog.json. All 350 task statuses stay unverified."
+    },
+    {
+      "id": "M01",
+      "parent": "backlog",
+      "name": "Federated Memory",
+      "owner": "B07",
+      "reviewer": "B09",
+      "status": "unverified",
+      "priority": "baseline",
+      "dependencies": [],
+      "acceptance_criteria": "Department package remains tracked by its original task IDs. Status stays unverified until an independent test log exists.",
+      "task_status_policy": "Do not edit codex/baseline/backlog.json. All 350 task statuses stay unverified."
+    },
+    {
+      "id": "V01",
+      "parent": "backlog",
+      "name": "CODEX NEXUS",
+      "owner": "B04",
+      "reviewer": "B08",
+      "status": "unverified",
+      "priority": "baseline",
+      "dependencies": [],
+      "acceptance_criteria": "Department package remains tracked by its original task IDs. Status stays unverified until an independent test log exists.",
+      "task_status_policy": "Do not edit codex/baseline/backlog.json. All 350 task statuses stay unverified."
+    },
+    {
+      "id": "I01",
+      "parent": "backlog",
+      "name": "Integration and Deployment",
+      "owner": "B01",
+      "reviewer": "B08",
+      "status": "unverified",
+      "priority": "baseline",
+      "dependencies": [],
+      "acceptance_criteria": "Department package remains tracked by its original task IDs. Status stays unverified until an independent test log exists.",
+      "task_status_policy": "Do not edit codex/baseline/backlog.json. All 350 task statuses stay unverified."
+    },
+    {
+      "id": "H01",
+      "parent": "handoff",
+      "name": "H01",
+      "owner": "B09",
+      "reviewer": "B08",
+      "status": "unverified",
+      "priority": "P0",
+      "dependencies": [
+        "baseline-v2.3"
+      ],
+      "acceptance_criteria": "Principal authentication, project membership, and server-side RBAC/ABAC on every data endpoint. Negative tests reject a forged agent, a forged project, broad vault snapshot access, reviewer calls outside audit scope, and revoked grants.",
+      "artifact": null,
+      "evidence": null,
+      "blocker": "Single environment; execute sequentially. No paid calls and no public hosting.",
+      "next_action": "H01"
+    },
+    {
+      "id": "H02",
+      "parent": "handoff",
+      "name": "H02",
+      "owner": "B04",
+      "reviewer": "B09",
+      "status": "unverified",
+      "priority": "P0",
+      "dependencies": [
+        "H01"
+      ],
+      "acceptance_criteria": "Durable job claims, leases, idempotency keys, and transactional quota reservations. Kill/restart tests show no duplicate side effects. Unknown external outcomes require reconciliation.",
+      "artifact": null,
+      "evidence": null,
+      "blocker": "Single environment; execute sequentially. No paid calls and no public hosting.",
+      "next_action": "Wait for dependencies"
+    },
+    {
+      "id": "H03",
+      "parent": "handoff",
+      "name": "H03",
+      "owner": "B09",
+      "reviewer": "B08",
+      "status": "unverified",
+      "priority": "P0",
+      "dependencies": [
+        "H01"
+      ],
+      "acceptance_criteria": "Unified approval policy for runs, handoffs, VAULT, and capability promotion. Approval is bound to an immutable artifact digest, actor, and version. Stale approvals and self-approval are rejected.",
+      "artifact": null,
+      "evidence": null,
+      "blocker": "Single environment; execute sequentially. No paid calls and no public hosting.",
+      "next_action": "Wait for dependencies"
+    },
+    {
+      "id": "H04",
+      "parent": "handoff",
+      "name": "H04",
+      "owner": "B04",
+      "reviewer": "B08",
+      "status": "unverified",
+      "priority": "P0",
+      "dependencies": [
+        "baseline-v2.3"
+      ],
+      "acceptance_criteria": "Backup and restore rehearsal on disposable data, encrypted backups, migration rollback, a persistent volume, and recovery evidence.",
+      "artifact": null,
+      "evidence": null,
+      "blocker": "Single environment; execute sequentially. No paid calls and no public hosting.",
+      "next_action": "Wait for dependencies"
+    },
+    {
+      "id": "H05",
+      "parent": "handoff",
+      "name": "H05",
+      "owner": "B06",
+      "reviewer": "B09",
+      "status": "unverified",
+      "priority": "P0",
+      "dependencies": [
+        "H01"
+      ],
+      "acceptance_criteria": "Explicit provider allowlist, per-project token and cost ceilings, concurrency and timeout controls. Mock tests reject over-budget calls. No paid execution until the owner authorizes it.",
+      "artifact": null,
+      "evidence": null,
+      "blocker": "Single environment; execute sequentially. No paid calls and no public hosting.",
+      "next_action": "Wait for dependencies"
+    },
+    {
+      "id": "H06",
+      "parent": "handoff",
+      "name": "H06",
+      "owner": "B04",
+      "reviewer": "B08",
+      "status": "unverified",
+      "priority": "P0",
+      "dependencies": [
+        "H04"
+      ],
+      "acceptance_criteria": "Browser smoke tests, WebGL shader and picking tests, iPhone and iPad portrait and landscape, an accessible 2D fallback, and a disconnected state.",
+      "artifact": null,
+      "evidence": null,
+      "blocker": "Single environment; execute sequentially. No paid calls and no public hosting.",
+      "next_action": "Wait for dependencies"
+    },
+    {
+      "id": "H07",
+      "parent": "handoff",
+      "name": "H07",
+      "owner": "B04",
+      "reviewer": "B09",
+      "status": "unverified",
+      "priority": "P0",
+      "dependencies": [
+        "H01"
+      ],
+      "acceptance_criteria": "Authoritative registries extracted from HTML into versioned server data. IDs validate and migrations stay compatible. The UI consumes the registry API.",
+      "artifact": null,
+      "evidence": null,
+      "blocker": "Single environment; execute sequentially. No paid calls and no public hosting.",
+      "next_action": "Wait for dependencies"
+    },
+    {
+      "id": "CM01",
+      "parent": "handoff",
+      "name": "CM01",
+      "owner": "B07",
+      "reviewer": "B09",
+      "status": "unverified",
+      "priority": "2.4",
+      "dependencies": [
+        "H01",
+        "H02",
+        "H03",
+        "H05"
+      ],
+      "acceptance_criteria": "Local or explicitly authorized embedding adapter, index versioning, hybrid retrieval, ACL before ranking, and provenance. Relevant seeded records are returned. Forbidden, draft, superseded, and expired records are never returned.",
+      "artifact": null,
+      "evidence": null,
+      "blocker": "Single environment; execute sequentially. No paid calls and no public hosting.",
+      "next_action": "Wait for dependencies"
+    },
+    {
+      "id": "CM02",
+      "parent": "handoff",
+      "name": "CM02",
+      "owner": "B03",
+      "reviewer": "B08",
+      "status": "unverified",
+      "priority": "2.4",
+      "dependencies": [
+        "CM01"
+      ],
+      "acceptance_criteria": "Typed graph edges, evidence links, a contradiction register, and bounded graph traversal. Edges cite exact versions. Conflicting claims are retained. Traversal cannot leak project data.",
+      "artifact": null,
+      "evidence": null,
+      "blocker": "Single environment; execute sequentially. No paid calls and no public hosting.",
+      "next_action": "Wait for dependencies"
+    },
+    {
+      "id": "CM03",
+      "parent": "handoff",
+      "name": "CM03",
+      "owner": "B01",
+      "reviewer": "B09",
+      "status": "unverified",
+      "priority": "2.4",
+      "dependencies": [
+        "CM01"
+      ],
+      "acceptance_criteria": "Shared task memory, TTL, scoped membership, and controlled cross-department exchange. Expiry and revocation are enforced at retrieval. No unauthorized cross-project reads.",
+      "artifact": null,
+      "evidence": null,
+      "blocker": "Single environment; execute sequentially. No paid calls and no public hosting.",
+      "next_action": "Wait for dependencies"
+    },
+    {
+      "id": "CM04",
+      "parent": "handoff",
+      "name": "CM04",
+      "owner": "B04",
+      "reviewer": "B07",
+      "status": "unverified",
+      "priority": "2.4",
+      "dependencies": [
+        "CM01"
+      ],
+      "acceptance_criteria": "Memory explorer, graph view, relevance explanations, and audit history. Mobile view shows provenance and permission-aware results. No fabricated confidence.",
+      "artifact": null,
+      "evidence": null,
+      "blocker": "Single environment; execute sequentially. No paid calls and no public hosting.",
+      "next_action": "Wait for dependencies"
+    },
+    {
+      "id": "LAB01",
+      "parent": "handoff",
+      "name": "LAB01",
+      "owner": "B10",
+      "reviewer": "B09",
+      "status": "unverified",
+      "priority": "2.5",
+      "dependencies": [
+        "H01",
+        "H05"
+      ],
+      "acceptance_criteria": "Isolated experiment runner, immutable artifacts, network denied by default, and CPU, memory, and time caps. A malicious or runaway fixture stays contained. No secrets or production mounts.",
+      "artifact": null,
+      "evidence": null,
+      "blocker": "Single environment; execute sequentially. No paid calls and no public hosting.",
+      "next_action": "Wait for dependencies"
+    },
+    {
+      "id": "LAB02",
+      "parent": "handoff",
+      "name": "LAB02",
+      "owner": "B08",
+      "reviewer": "B10",
+      "status": "unverified",
+      "priority": "2.5",
+      "dependencies": [
+        "LAB01",
+        "H03"
+      ],
+      "acceptance_criteria": "Versioned test datasets, executed paired benchmarks, regression checks, and an independent reviewer. Results are measured and reproducible. Regressions are rejected. Approval is digest-bound.",
+      "artifact": null,
+      "evidence": null,
+      "blocker": "Single environment; execute sequentially. No paid calls and no public hosting.",
+      "next_action": "Wait for dependencies"
+    },
+    {
+      "id": "ECO01",
+      "parent": "handoff",
+      "name": "ECO01",
+      "owner": "B05",
+      "reviewer": "B09",
+      "status": "unverified",
+      "priority": "2.6",
+      "dependencies": [
+        "H01",
+        "H02",
+        "H05"
+      ],
+      "acceptance_criteria": "Connector adapter interface, read-only sandbox, consent scopes, and draft-only external actions. Mock and authorized sandbox tests pass. No unapproved writes. Idempotency and receipts are recorded.",
+      "artifact": null,
+      "evidence": null,
+      "blocker": "Single environment; execute sequentially. No paid calls and no public hosting.",
+      "next_action": "Wait for dependencies"
+    },
+    {
+      "id": "ECO02",
+      "parent": "handoff",
+      "name": "ECO02",
+      "owner": "B06",
+      "reviewer": "B08",
+      "status": "unverified",
+      "priority": "2.6",
+      "dependencies": [
+        "ECO01"
+      ],
+      "acceptance_criteria": "Usage ledger, cost attribution, realized versus estimated value, and project reporting. Decimal arithmetic and reconciliation. No double-counting of time savings and revenue.",
+      "artifact": null,
+      "evidence": null,
+      "blocker": "Single environment; execute sequentially. No paid calls and no public hosting.",
+      "next_action": "Wait for dependencies"
+    },
+    {
+      "id": "GEN01",
+      "parent": "handoff",
+      "name": "GEN01",
+      "owner": "B10",
+      "reviewer": "B08",
+      "status": "unverified",
+      "priority": "2.7",
+      "dependencies": [
+        "LAB02",
+        "H03"
+      ],
+      "acceptance_criteria": "Skill manifests, agent factory, dependency validation, versioning, and promotion or withdrawal. A candidate cannot grant itself permissions or deploy. Rollback is tested.",
+      "artifact": null,
+      "evidence": null,
+      "blocker": "Single environment; execute sequentially. No paid calls and no public hosting.",
+      "next_action": "Wait for dependencies"
+    },
+    {
+      "id": "DIST01",
+      "parent": "handoff",
+      "name": "DIST01",
+      "owner": "B01",
+      "reviewer": "B09",
+      "status": "unverified",
+      "priority": "2.8",
+      "dependencies": [
+        "H02",
+        "H01"
+      ],
+      "acceptance_criteria": "Worker registration, leases, capability routing, quotas, and secure transport. Two isolated workers complete a DAG without duplicate claims. Failure recovery is tested.",
+      "artifact": null,
+      "evidence": null,
+      "blocker": "Single environment; execute sequentially. No paid calls and no public hosting.",
+      "next_action": "Wait for dependencies"
+    },
+    {
+      "id": "SOV01",
+      "parent": "handoff",
+      "name": "SOV01",
+      "owner": "B04",
+      "reviewer": "B09",
+      "status": "unverified",
+      "priority": "2.9",
+      "dependencies": [
+        "H04",
+        "H05"
+      ],
+      "acceptance_criteria": "Provider-neutral adapters, portable data export, encrypted off-host backup, and restore. Restore works on a clean environment. A mock provider swap leaks no secrets.",
+      "artifact": null,
+      "evidence": null,
+      "blocker": "Single environment; execute sequentially. No paid calls and no public hosting.",
+      "next_action": "Wait for dependencies"
+    },
+    {
+      "id": "REL01",
+      "parent": "handoff",
+      "name": "REL01",
+      "owner": "B01",
+      "reviewer": "B08",
+      "status": "unverified",
+      "priority": "3.0",
+      "dependencies": [
+        "CM04",
+        "LAB02",
+        "ECO02",
+        "GEN01",
+        "DIST01",
+        "SOV01",
+        "H06",
+        "H07"
+      ],
+      "acceptance_criteria": "Integrated release, acceptance matrix, operations runbook, and staged deployment. Mandatory gates pass with evidence. The owner signs the release.",
+      "artifact": null,
+      "evidence": null,
+      "blocker": "Single environment; execute sequentially. No paid calls and no public hosting.",
+      "next_action": "Wait for dependencies"
+    }
+  ]
+}
